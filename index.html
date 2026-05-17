@@ -1,0 +1,2915 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ydra Pilates Reformer · Napoli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --marble-base:#F7F4EF;--marble-mid:#EDE8DF;--marble-dark:#DDD5C8;--marble-vein:#C8BBA8;
+  --beige-btn:#C9BAA0;--beige-btn-dark:#A89880;--beige-border:#B8A890;
+  --txt:#1A1510;--txt-mid:#4A4035;--txt-muted:#7A7060;
+  --accent:#3D2B1F;--accent2:#6B4E38;--accent-light:#C9BAA0;
+  --green-bg:#EAF3DE;--green-txt:#2D5A0E;--green-bd:#A8CC7A;
+  --amber-bg:#FAF0DA;--amber-txt:#7A4A08;--amber-bd:#E8C070;
+  --red-bg:#FCEBEB;--red-txt:#8B2020;--red-bd:#E09090;
+  --blue-bg:#EEEAF8;--blue-txt:#3A3070;--blue-bd:#A8A0E0;
+  --sup-bg:#E6F4F1;--sup-txt:#0D6B58;--sup-bd:#7ECABA;   /* Sala Superiore – verde acqua */
+  --inf-bg:#FBF0E8;--inf-txt:#8C3A0F;--inf-bd:#E8A87C;   /* Sala Inferiore – terracotta */
+  --card:rgba(255,252,248,0.92);--card-border:#C8BBA8;
+  --font-serif:'Cormorant Garamond',Georgia,serif;--font-sans:'Jost',sans-serif;
+}
+
+body{font-family:var(--font-sans);background:var(--marble-base);color:var(--txt);min-height:100vh}
+
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    radial-gradient(ellipse 120% 60% at 15% 25%,rgba(200,187,168,.25) 0%,transparent 60%),
+    radial-gradient(ellipse 80% 80% at 80% 70%,rgba(180,165,145,.18) 0%,transparent 55%),
+    radial-gradient(ellipse 60% 40% at 55% 10%,rgba(220,210,195,.2) 0%,transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0035 0.006' numOctaves='5' seed='8'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.06'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='800' height='600' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:cover,cover,cover,800px 600px;pointer-events:none;z-index:0}
+
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(125deg,transparent 38%,rgba(180,165,148,.13) 39%,transparent 41%),
+    linear-gradient(78deg,transparent 55%,rgba(170,155,138,.1) 56%,transparent 59%),
+    linear-gradient(200deg,transparent 20%,rgba(190,175,158,.09) 21%,transparent 25%);
+  pointer-events:none;z-index:0}
+
+.app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:1.5rem 1rem 3rem;min-height:100vh}
+
+/* HEADER */
+.header{display:flex;align-items:center;gap:14px;margin-bottom:1.75rem;padding-bottom:1.25rem;border-bottom:1px solid var(--marble-vein)}
+.logo-svg{width:50px;height:50px;flex-shrink:0}
+.brand{font-family:var(--font-serif);font-size:18px;font-weight:600;color:var(--txt);letter-spacing:.5px}
+.brand-city{font-size:10px;color:var(--txt-muted);letter-spacing:2.5px;text-transform:uppercase;font-weight:300;margin-top:1px}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.month-chip{font-size:11px;color:var(--txt-muted);background:var(--marble-mid);border:1px solid var(--beige-border);border-radius:20px;padding:4px 12px}
+
+/* BUTTONS */
+.btn{padding:8px 16px;font-size:13px;cursor:pointer;border-radius:7px;border:1.5px solid var(--beige-border);background:var(--marble-mid);color:var(--txt);font-family:var(--font-sans);font-weight:400;transition:all .18s ease;letter-spacing:.2px}
+.btn:hover{background:var(--beige-btn);border-color:var(--beige-btn-dark);color:var(--accent)}
+.btn-primary{background:var(--accent);color:#F7F4EF;border-color:var(--accent);font-weight:500}
+.btn-primary:hover{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-danger{color:var(--red-txt);border-color:var(--red-bd);background:transparent}
+.btn-danger:hover{background:var(--red-bg)}
+.btn-ghost{background:transparent;border-color:var(--beige-border)}
+.btn-ghost:hover{background:var(--marble-mid)}
+
+/* CARD */
+.card{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:1.1rem 1.25rem;margin-bottom:1rem;backdrop-filter:blur(4px);box-shadow:0 2px 12px rgba(60,40,20,.06)}
+
+/* TABS */
+.tabs{display:flex;gap:3px;background:var(--marble-mid);border-radius:10px;padding:3px;margin-bottom:1.25rem;border:1px solid var(--marble-vein)}
+.tab{padding:8px 16px;font-size:13px;cursor:pointer;border:1.5px solid transparent;background:transparent;color:var(--txt-muted);border-radius:7px;transition:all .15s;font-family:var(--font-sans);font-weight:400}
+.tab.active{background:var(--card);color:var(--accent);font-weight:500;border-color:var(--beige-border);box-shadow:0 1px 4px rgba(60,40,20,.08)}
+.tab:hover:not(.active){background:var(--marble-dark);color:var(--txt)}
+.section{display:none}.section.active{display:block}
+
+/* FORM */
+label{font-size:11px;color:var(--txt-muted);display:block;margin-bottom:4px;letter-spacing:.5px;text-transform:uppercase;font-weight:500}
+input,select{width:100%;font-size:13px;background:rgba(247,244,239,.9);border:1.5px solid var(--beige-border);color:var(--txt);border-radius:8px;padding:8px 11px;outline:none;font-family:var(--font-sans);transition:border-color .15s}
+input::-webkit-contacts-auto-fill-button,input::-webkit-credentials-auto-fill-button{visibility:hidden;display:none!important;pointer-events:none;height:0;width:0;margin:0}
+input:focus,select:focus{border-color:var(--accent2);background:#fff}
+input::placeholder{color:#bbb}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+
+/* BADGE */
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:500;letter-spacing:.3px}
+.badge-green{background:var(--green-bg);color:var(--green-txt);border:1px solid var(--green-bd)}
+.badge-amber{background:var(--amber-bg);color:var(--amber-txt);border:1px solid var(--amber-bd)}
+.badge-red{background:var(--red-bg);color:var(--red-txt);border:1px solid var(--red-bd)}
+.badge-blue{background:var(--blue-bg);color:var(--blue-txt);border:1px solid var(--blue-bd)}
+.badge-sup{background:var(--sup-bg);color:var(--sup-txt);border:1px solid var(--sup-bd)}
+.badge-inf{background:var(--inf-bg);color:var(--inf-txt);border:1px solid var(--inf-bd)}
+
+/* ALERT */
+.alert{padding:10px 14px;border-radius:9px;font-size:13px;margin-bottom:12px;border:1px solid}
+.alert-amber{background:var(--amber-bg);color:var(--amber-txt);border-color:var(--amber-bd)}
+.alert-green{background:var(--green-bg);color:var(--green-txt);border-color:var(--green-bd)}
+.alert-red{background:var(--red-bg);color:var(--red-txt);border-color:var(--red-bd)}
+
+/* MISC */
+.row-item{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--marble-mid)}
+.row-item:last-child{border-bottom:none}
+.sec-title{font-family:var(--font-serif);font-size:14px;font-weight:500;letter-spacing:.5px;color:var(--txt-mid);margin-bottom:10px;font-style:italic}
+.meta{font-size:12px;color:var(--txt-muted)}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--marble-dark);border:1px solid var(--beige-border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--accent);flex-shrink:0;font-family:var(--font-serif)}
+.divider{height:1px;background:var(--marble-vein);margin:1rem 0;opacity:.5}
+
+/* SLOTS */
+.slot{padding:7px 5px;border-radius:8px;font-size:10px;text-align:center;border:1.5px solid var(--beige-border);background:var(--marble-mid);transition:all .18s ease;min-width:56px;line-height:1.4;color:var(--txt);font-weight:400;cursor:default}
+.slot.full{background:var(--marble-mid);border-color:var(--marble-dark);color:var(--txt-muted);cursor:not-allowed;opacity:.6}
+.slot.mine{background:var(--blue-bg);border-color:var(--blue-bd);color:var(--blue-txt);cursor:not-allowed}
+.slot.available{background:var(--green-bg);border-color:var(--green-bd);color:var(--green-txt);cursor:pointer}
+.slot.available:hover{background:#5A8A2A;border-color:#3D6515;color:#fff;transform:scale(1.08);box-shadow:0 4px 12px rgba(60,105,20,.25)}
+.slot.selected{background:var(--accent);color:#F7F4EF;border-color:var(--accent);transform:scale(1.08);box-shadow:0 4px 14px rgba(60,40,20,.28)}
+.day-row{margin-bottom:14px}
+.day-label{font-family:var(--font-serif);font-size:14px;font-weight:500;color:var(--txt);margin-bottom:7px;font-style:italic}
+.slots-wrap{display:flex;flex-wrap:wrap;gap:5px}
+
+/* MONTH NAV */
+.month-nav{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.month-nav span{font-family:var(--font-serif);font-size:17px;font-weight:500;color:var(--txt);flex:1;text-align:center;font-style:italic}
+
+/* TIPO ABBONAMENTO */
+.tipo-btn{padding:10px 14px;border-radius:10px;border:1.5px solid var(--beige-border);background:rgba(247,244,239,.8);cursor:pointer;text-align:left;transition:all .18s;width:100%;font-family:var(--font-sans);color:var(--txt)}
+.tipo-btn:hover{border-color:var(--beige-btn-dark);background:var(--marble-mid)}
+.tipo-btn.sel{border-color:var(--accent2);background:var(--blue-bg)}
+.tipo-btn .tb-label{font-size:13px;font-weight:500;color:var(--txt)}
+.tipo-btn .tb-sub{font-size:11px;color:var(--txt-muted);margin-top:2px}
+
+/* SALA selector */
+.sala-btn{padding:10px 14px;border-radius:10px;border:1.5px solid var(--beige-border);background:rgba(247,244,239,.8);cursor:pointer;text-align:left;transition:all .18s;font-family:var(--font-sans);color:var(--txt);flex:1}
+.sala-btn:hover{border-color:var(--beige-btn-dark);background:var(--marble-mid)}
+.sala-btn.sel-sup{border-color:var(--sup-bd);background:var(--sup-bg)}
+.sala-btn.sel-inf{border-color:var(--inf-bd);background:var(--inf-bg)}
+.sala-info{font-size:11px;color:var(--txt-muted);margin-top:2px}
+
+/* LOGIN */
+.login-wrap{max-width:360px;margin:3rem auto}
+.login-title{font-family:var(--font-serif);font-size:28px;font-weight:400;color:var(--txt);text-align:center;margin-bottom:4px}
+.login-subtitle{font-size:10px;text-align:center;color:var(--txt-muted);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:2rem}
+
+/* PIN */
+.pin-wrap{display:flex;gap:10px;justify-content:center;margin:8px 0 4px}
+.pin-digit{width:52px;height:56px;font-size:22px;text-align:center;border:1.5px solid var(--beige-border);border-radius:10px;background:rgba(247,244,239,.9);color:var(--txt);font-family:var(--font-serif);outline:none;transition:border-color .15s;-moz-appearance:textfield}
+.pin-digit::-webkit-outer-spin-button,.pin-digit::-webkit-inner-spin-button{-webkit-appearance:none}
+.pin-digit:focus{border-color:var(--accent2);background:#fff}
+
+/* CODE DISPLAY */
+.code-display{background:var(--accent);color:#F7F4EF;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.cd-label{font-size:11px;opacity:.7;letter-spacing:1px;text-transform:uppercase}
+.cd-code{font-family:var(--font-serif);font-size:28px;font-weight:600;letter-spacing:6px}
+
+/* ══════════════════════════════════
+   CALENDARIO ADMIN – celle cliccabili
+══════════════════════════════════ */
+.cal-table{width:100%;border-collapse:separate;border-spacing:3px;font-size:11px;min-width:520px}
+.cal-table th{padding:6px 4px;text-align:center;color:var(--txt-muted);font-weight:500;font-size:10px;letter-spacing:.5px}
+.cal-table td{padding:4px 3px;text-align:center;border-radius:7px;min-width:64px;vertical-align:top}
+.cal-td-empty{background:transparent}
+.cal-cell{
+  border-radius:7px;padding:5px 4px;cursor:pointer;
+  border:1.5px solid var(--amber-bd);
+  background:var(--amber-bg);color:var(--amber-txt);
+  transition:all .18s ease;line-height:1.35;
+  min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+.cal-cell:hover{filter:brightness(.92);transform:scale(1.04);box-shadow:0 3px 10px rgba(120,80,0,.15)}
+.cal-cell.cell-full{background:var(--red-bg);border-color:var(--red-bd);color:var(--red-txt)}
+.cal-cell.cell-recovery{
+  background:repeating-linear-gradient(45deg,var(--red-bg),var(--red-bg) 5px,#fcd5d5 5px,#fcd5d5 10px);
+  border-color:var(--red-bd);color:var(--red-txt);
+}
+.cal-cell .cell-count{font-size:11px;font-weight:600}
+.cal-cell .cell-subs{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;margin-top:2px}
+.sala-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sala-dot-sup{background:var(--sup-txt)}
+.sala-dot-inf{background:var(--inf-txt)}
+
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--txt-muted)}
+.legend-dot{width:12px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.1)}
+
+/* ══════════════════════════════════
+   MODALE DETTAGLIO SLOT
+══════════════════════════════════ */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:100;
+  background:rgba(26,21,16,.45);backdrop-filter:blur(3px);
+  align-items:center;justify-content:center;padding:1rem;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--card);border:1px solid var(--card-border);
+  border-radius:16px;padding:1.5rem;
+  max-width:440px;width:100%;
+  box-shadow:0 12px 40px rgba(26,21,16,.22);
+  animation:modalIn .2s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.modal-header{display:flex;align-items:start;justify-content:space-between;margin-bottom:1.1rem}
+.modal-title{font-family:var(--font-serif);font-size:20px;font-weight:600;color:var(--txt);font-style:italic}
+.modal-sub{font-size:11px;color:var(--txt-muted);margin-top:2px}
+.modal-close{background:none;border:none;cursor:pointer;font-size:20px;color:var(--txt-muted);line-height:1;padding:2px 6px;border-radius:5px}
+.modal-close:hover{background:var(--marble-mid);color:var(--txt)}
+.sala-block{margin-bottom:1rem}
+.sala-header{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 12px;border-radius:9px;margin-bottom:8px;font-size:12px;font-weight:500;
+}
+.sala-header-sup{background:var(--sup-bg);color:var(--sup-txt);border:1px solid var(--sup-bd)}
+.sala-header-inf{background:var(--inf-bg);color:var(--inf-txt);border:1px solid var(--inf-bd)}
+.sala-header .sh-icon{font-size:16px}
+.sala-header .sh-posti{margin-left:auto;font-size:11px;opacity:.8}
+.persona-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--marble-mid)}
+.persona-row:last-child{border-bottom:none}
+.persona-nome{font-size:13px;color:var(--txt)}
+.persona-badge-rec{margin-left:auto}
+.sala-vuota{font-size:12px;color:var(--txt-muted);padding:6px 0;font-style:italic}
+
+.scroll-x{overflow-x:auto}
+
+/* SALA MINI – modifica abbonato */
+.sala-mini{
+  width:32px;height:22px;border-radius:5px;font-size:9px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  border:1.5px solid var(--beige-border);background:var(--marble-mid);color:var(--txt-muted);
+  transition:all .15s;line-height:1;
+}
+.sala-mini:hover:not(.sala-mini-full){filter:brightness(.88);transform:scale(1.1)}
+.sala-mini-full{opacity:.35;cursor:default;pointer-events:none}
+.sala-mini-sel-sup{background:var(--sup-bg);border-color:var(--sup-bd);color:var(--sup-txt);transform:scale(1.12);box-shadow:0 2px 6px rgba(13,107,88,.2)}
+.sala-mini-sel-inf{background:var(--inf-bg);border-color:var(--inf-bd);color:var(--inf-txt);transform:scale(1.12);box-shadow:0 2px 6px rgba(140,58,15,.2)}
+</style>
+
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+  import {
+    getFirestore, doc, collection, onSnapshot,
+    setDoc, updateDoc, deleteDoc, getDocs, writeBatch, getDoc
+  } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDQhAQsUEwGmN01gzFW0FOyE6gOH5e5SHo",
+    authDomain: "ydra-pilates.firebaseapp.com",
+    projectId: "ydra-pilates",
+    storageBucket: "ydra-pilates.firebasestorage.app",
+    messagingSenderId: "1039141531798",
+    appId: "1:1039141531798:web:7e3fb77052df70325c12b7"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const fsdb = getFirestore(app);
+
+  // Esponi helper globali per il codice legacy
+  window._fs = {
+    // ── Abbonati ──────────────────────────────────────────
+    async saveAbbonato(a){
+      await setDoc(doc(fsdb,'abbonati',a.id), a);
+    },
+    async deleteAbbonato(id){
+      await deleteDoc(doc(fsdb,'abbonati',id));
+    },
+    // ── Provvisori ────────────────────────────────────────
+    async setProvvisorio(key, val){
+      await setDoc(doc(fsdb,'provvisori',key), val);
+    },
+    async deleteProvvisorio(key){
+      await deleteDoc(doc(fsdb,'provvisori',key));
+    },
+    // ── Provvisori Pagamento ──────────────────────────────
+    async setPagamento(id, val){
+      await setDoc(doc(fsdb,'pagamenti',id), {pagato: val});
+    },
+    // ── Richieste ─────────────────────────────────────────
+    async addRichiesta(r){
+      const id = r.userId + '_' + r.timestampMs;
+      await setDoc(doc(fsdb,'richieste',id), r);
+    },
+    async deleteRichiesteByUser(userId){
+      const snap = await getDocs(collection(fsdb,'richieste'));
+      const batch = writeBatch(fsdb);
+      snap.forEach(d=>{ if(d.data().userId===userId) batch.delete(d.ref); });
+      await batch.commit();
+    },
+    async deleteRichiesteOlderThan(userId, mese){
+      const snap = await getDocs(collection(fsdb,'richieste'));
+      const batch = writeBatch(fsdb);
+      snap.forEach(d=>{ const data=d.data(); if(data.userId===userId&&data.mese<mese) batch.delete(d.ref); });
+      await batch.commit();
+    },
+    // ── Prove ─────────────────────────────────────────────
+    async addProva(p){
+      const id = 'prova_' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
+      p._id = id;
+      await setDoc(doc(fsdb,'prove',id), p);
+      return id;
+    },
+    async deleteProva(id){
+      await deleteDoc(doc(fsdb,'prove',id));
+    },
+  };
+
+  // ── Real-time listeners ───────────────────────────────────────────────────
+  // Abbonati
+  onSnapshot(collection(fsdb,'abbonati'), snap=>{
+    db.abbonati = snap.docs.map(d=>d.data());
+    if(window._appReady) refreshUI();
+  });
+  // Provvisori
+  onSnapshot(collection(fsdb,'provvisori'), snap=>{
+    db.provvisori = {};
+    snap.docs.forEach(d=>{ db.provvisori[d.id] = d.data(); });
+    if(window._appReady) refreshUI();
+  });
+  // Pagamenti
+  onSnapshot(collection(fsdb,'pagamenti'), snap=>{
+    db.provvisoriPagamento = {};
+    snap.docs.forEach(d=>{ if(d.data().pagato) db.provvisoriPagamento[d.id] = true; });
+    if(window._appReady) refreshUI();
+  });
+  // Richieste
+  onSnapshot(collection(fsdb,'richieste'), snap=>{
+    db.richieste = snap.docs.map(d=>d.data());
+    if(window._appReady) refreshUI();
+  });
+  // Prove
+  onSnapshot(collection(fsdb,'prove'), snap=>{
+    db.prove = snap.docs.map(d=>d.data());
+    if(window._appReady) refreshUI();
+  });
+
+  // Primo caricamento completato → sblocca app
+  async function waitFirstLoad(){
+    // Usa getDocs per attendere il primo caricamento di tutte le collezioni
+    await Promise.all([
+      getDocs(collection(fsdb,'abbonati')),
+      getDocs(collection(fsdb,'provvisori')),
+      getDocs(collection(fsdb,'pagamenti')),
+      getDocs(collection(fsdb,'richieste')),
+      getDocs(collection(fsdb,'prove')),
+    ]);
+    // Popola db con i dati iniziali (già fatto dagli onSnapshot, ma forziamo)
+    window._appReady = true;
+    document.getElementById('loading-screen').style.display = 'none';
+    document.getElementById('login-screen').style.display = 'block';
+  }
+  waitFirstLoad();
+</script>
+</head>
+<body>
+<div class="app">
+
+<!-- ════════════════════ LOGIN ════════════════════ -->
+<div id="loading-screen" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--marble-base);z-index:999;gap:16px">
+  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="24" cy="24" r="20" stroke="#C8BBA8" stroke-width="2"/>
+    <path d="M24 8 a16 16 0 0 1 16 16" stroke="#3D2B1F" stroke-width="2.5" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate" from="0 24 24" to="360 24 24" dur="1s" repeatCount="indefinite"/>
+    </path>
+  </svg>
+  <div style="font-family:var(--font-serif);font-size:18px;color:var(--accent);letter-spacing:.5px">Ydra Pilates</div>
+  <div style="font-size:12px;color:var(--txt-muted);letter-spacing:1px">Connessione in corso…</div>
+</div>
+<div id="login-screen" style="display:none">
+<div class="login-wrap">
+  <div style="text-align:center;margin-bottom:2rem">
+    <svg style="width:80px;height:80px;display:block;margin:0 auto 14px" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="96" fill="none" stroke="#1A1510" stroke-width="2.5"/>
+      <path d="M30 155 Q60 120 100 140 Q140 160 170 130" fill="none" stroke="#1A1510" stroke-width="1.2" opacity="0.3"/>
+      <path d="M25 165 Q65 125 105 148 Q145 168 175 135" fill="none" stroke="#1A1510" stroke-width="0.9" opacity="0.2"/>
+      <rect x="52" y="100" width="96" height="6" rx="2" fill="#1A1510"/>
+      <rect x="56" y="106" width="4" height="14" fill="#1A1510"/>
+      <rect x="140" y="106" width="4" height="14" fill="#1A1510"/>
+      <rect x="58" y="94" width="84" height="8" rx="1.5" fill="#1A1510"/>
+      <rect x="72" y="88" width="12" height="8" rx="1" fill="#1A1510"/>
+      <ellipse cx="80" cy="82" rx="6" ry="6" fill="#1A1510"/>
+      <line x1="80" y1="78" x2="95" y2="62" stroke="#1A1510" stroke-width="1.8"/>
+      <ellipse cx="97" cy="60" rx="5" ry="5" fill="none" stroke="#1A1510" stroke-width="1.8"/>
+      <path d="M80 88 L70 100" stroke="#1A1510" stroke-width="2" stroke-linecap="round"/>
+      <path d="M80 88 L90 100" stroke="#1A1510" stroke-width="2" stroke-linecap="round"/>
+      <path d="M70 100 L65 114" stroke="#1A1510" stroke-width="2" stroke-linecap="round"/>
+      <path d="M90 100 L95 114" stroke="#1A1510" stroke-width="2" stroke-linecap="round"/>
+      <path d="M95 114 L110 108" stroke="#1A1510" stroke-width="2" stroke-linecap="round"/>
+      <text x="100" y="148" text-anchor="middle" font-size="18" font-weight="700" font-family="Georgia,serif" fill="#1A1510" letter-spacing="3">YDRA</text>
+      <text x="100" y="162" text-anchor="middle" font-size="9" font-family="Georgia,serif" fill="#1A1510" letter-spacing="1.5">PILATES REFORMER</text>
+      <text x="100" y="175" text-anchor="middle" font-size="8.5" font-family="Georgia,serif" fill="#3D2B1F" letter-spacing="2">NAPOLI</text>
+    </svg>
+    <div class="login-title">Ydra Pilates</div>
+    <div class="login-subtitle">Reformer · Napoli</div>
+  </div>
+  <div class="card">
+    <div style="display:flex;gap:6px;margin-bottom:16px">
+      <button class="btn" id="tab-abbonato" onclick="switchLoginTab('abbonato')" style="flex:1">Abbonato</button>
+      <button class="btn btn-ghost" id="tab-admin" onclick="switchLoginTab('admin')" style="flex:1">Admin</button>
+    </div>
+    <div id="login-abbonato">
+      <div class="grid2" style="margin-bottom:12px">
+        <div><label>Nome</label><input type="text" id="ln-nome" placeholder="Mario"/></div>
+        <div><label>Cognome</label><input type="text" id="ln-cogn" placeholder="Rossi"/></div>
+      </div>
+      <div style="margin-bottom:4px"><label>PIN (4 cifre)</label></div>
+      <div class="pin-wrap">
+        <input class="pin-digit" type="tel" maxlength="1" oninput="pinNav(this,0,'a')" id="pa0"/>
+        <input class="pin-digit" type="tel" maxlength="1" oninput="pinNav(this,1,'a')" id="pa1"/>
+        <input class="pin-digit" type="tel" maxlength="1" oninput="pinNav(this,2,'a')" id="pa2"/>
+        <input class="pin-digit" type="tel" maxlength="1" oninput="pinNav(this,3,'a')" id="pa3"/>
+      </div>
+    </div>
+    <div id="login-admin" style="display:none">
+      <label>Codice Admin</label>
+      <input type="password" id="admin-code-input" placeholder="Codice riservato" style="margin-bottom:4px"/>
+    </div>
+    <button class="btn btn-primary" style="width:100%;padding:11px;font-size:14px;letter-spacing:.5px;margin-top:14px" onclick="doLogin()">Accedi</button>
+    <div id="login-err" class="alert alert-red" style="display:none;margin-top:10px"></div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════════════ MAIN ════════════════════ -->
+<div id="main-screen" style="display:none">
+  <div class="header">
+    <svg class="logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="96" fill="none" stroke="#1A1510" stroke-width="2.5"/>
+      <path d="M30 155 Q60 120 100 140 Q140 160 170 130" fill="none" stroke="#1A1510" stroke-width="1.2" opacity="0.3"/>
+      <rect x="52" y="100" width="96" height="6" rx="2" fill="#1A1510"/>
+      <rect x="56" y="106" width="4" height="14" fill="#1A1510"/>
+      <rect x="140" y="106" width="4" height="14" fill="#1A1510"/>
+      <rect x="58" y="94" width="84" height="8" rx="1.5" fill="#1A1510"/>
+      <rect x="72" y="88" width="12" height="8" rx="1" fill="#1A1510"/>
+      <ellipse cx="80" cy="82" rx="6" ry="6" fill="#1A1510"/>
+      <line x1="80" y1="78" x2="95" y2="62" stroke="#1A1510" stroke-width="1.8"/>
+      <ellipse cx="97" cy="60" rx="5" ry="5" fill="none" stroke="#1A1510" stroke-width="1.8"/>
+      <path d="M80 88 L70 100" stroke="#1A1510" stroke-width="2" stroke-linecap="round"/>
+      <path d="M80 88 L90 100" stroke="#1A1510" stroke-width="2" stroke-linecap="round"/>
+      <path d="M70 100 L65 114" stroke="#1A1510" stroke-width="2" stroke-linecap="round"/>
+      <path d="M90 100 L95 114" stroke="#1A1510" stroke-width="2" stroke-linecap="round"/>
+      <path d="M95 114 L110 108" stroke="#1A1510" stroke-width="2" stroke-linecap="round"/>
+      <text x="100" y="148" text-anchor="middle" font-size="18" font-weight="700" font-family="Georgia,serif" fill="#1A1510" letter-spacing="3">YDRA</text>
+      <text x="100" y="162" text-anchor="middle" font-size="9" font-family="Georgia,serif" fill="#1A1510" letter-spacing="1.5">PILATES REFORMER</text>
+      <text x="100" y="175" text-anchor="middle" font-size="8.5" font-family="Georgia,serif" fill="#3D2B1F" letter-spacing="2">NAPOLI</text>
+    </svg>
+    <div>
+      <div class="brand">Ydra Pilates Reformer</div>
+      <div class="brand-city" id="welcome-sub"></div>
+    </div>
+    <div class="header-right">
+      <span class="month-chip" id="month-display"></span>
+      <button class="btn btn-sm btn-ghost" onclick="doLogout()">Esci</button>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="section-admin" class="section">
+    <div class="tabs" id="admin-tabs">
+      <button class="tab active" onclick="adminTab(this,'a-abbonamenti')">Abbonamenti</button>
+      <button class="tab" onclick="adminTab(this,'a-prove')">Prove</button>
+      <button class="tab" onclick="adminTab(this,'a-abbonati')">Abbonati</button>
+      <button class="tab" onclick="adminTab(this,'a-richieste')">Recuperi <span id="req-badge"></span></button>
+      <button class="tab" onclick="adminTab(this,'a-calendario')">Calendario</button>
+      <button class="tab" onclick="adminTab(this,'a-panoramica')">Panoramica</button>
+    </div>
+
+    <!-- ABBONAMENTI (ex Abbonati) -->
+    <div id="a-abbonamenti" class="section active">
+      <div class="sec-title">Nuovo abbonato</div>
+      <div class="card">
+        <div class="grid2" style="margin-bottom:12px">
+          <div><label>Nome</label><input type="text" id="new-nome" placeholder="Mario" autocomplete="off" name="new-nome-field"/></div>
+          <div><label>Cognome</label><input type="text" id="new-cogn" placeholder="Rossi" autocomplete="off" name="new-cogn-field"/></div>
+        </div>
+        <div id="mese-info-wrap" style="margin-bottom:12px;display:none"></div>
+
+        <div class="sec-title">Tipologia abbonamento</div>
+        <div style="display:flex;gap:8px;margin-bottom:14px" id="tipologia-btns">
+          <button class="tipo-btn sel" id="tip-mensile" onclick="selTipologia('mensile',this)" style="flex:1">
+            <div class="tb-label">Mensile</div><div class="tb-sub">Rinnovo ogni mese</div>
+          </button>
+          <button class="tipo-btn" id="tip-trimestrale" onclick="selTipologia('trimestrale',this)" style="flex:1">
+            <div class="tb-label">Trimestrale</div><div class="tb-sub">Rinnovo ogni 3 mesi</div>
+          </button>
+        </div>
+
+        <div class="sec-title">Frequenza settimanale</div>
+        <div class="grid3" style="margin-bottom:14px" id="tipo-btns">
+          <button class="tipo-btn" onclick="selTipo(1,this)"><div class="tb-label">1×/settimana</div><div class="tb-sub">1 giorno</div></button>
+          <button class="tipo-btn" onclick="selTipo(2,this)"><div class="tb-label">2×/settimana</div><div class="tb-sub">2 giorni</div></button>
+          <button class="tipo-btn" onclick="selTipo(3,this)"><div class="tb-label">3×/settimana</div><div class="tb-sub">3 giorni</div></button>
+        </div>
+
+        <div style="margin-bottom:14px">
+          <label>Numero di telefono</label>
+          <input type="tel" id="new-tel" placeholder="333 1234567" value="+39 " style="max-width:260px"/>
+        </div>
+
+        <div id="giorni-orari-form" style="display:none">
+          <div class="sec-title">Giorni, orari e sala</div>
+          <div id="slot-inputs"></div>
+        </div>
+
+        <button class="btn btn-primary" onclick="addAbbonato()" style="margin-top:10px">+ Aggiungi abbonato</button>
+        <div id="add-msg" style="margin-top:10px"></div>
+        <div id="pin-result" style="display:none" class="code-display">
+          <div>
+            <div class="cd-label">PIN generato</div>
+            <div class="cd-code" id="pin-result-val"></div>
+          </div>
+          <div style="font-size:11px;opacity:.7;max-width:130px;text-align:right;line-height:1.4">Comunica questo codice all'abbonato</div>
+        </div>
+      </div>
+      <div class="sec-title">Lista abbonati</div>
+      <div id="lista-abbonati"><div class="meta">Nessun abbonato ancora.</div></div>
+    </div>
+
+    <!-- PROVE -->
+    <div id="a-prove" class="section">
+      <div class="sec-title">Lezione di prova</div>
+      <div class="card" style="margin-bottom:1rem">
+        <div class="grid2" style="margin-bottom:12px">
+          <div><label>Nome</label><input type="text" id="prova-nome" placeholder="Mario" autocomplete="off" name="prova-nome-field"/></div>
+          <div><label>Cognome</label><input type="text" id="prova-cogn" placeholder="Rossi" autocomplete="off" name="prova-cogn-field"/></div>
+        </div>
+        <div style="margin-bottom:4px">
+          <label>Numero di telefono</label>
+          <input type="tel" id="prova-tel" placeholder="333 1234567" value="+39 " autocomplete="off" name="prova-tel-field" style="max-width:260px"/>
+        </div>
+      </div>
+      <div id="prove-slots-wrap"></div>
+      <div id="prova-msg" style="margin-top:10px;font-size:13px"></div>
+      <div class="divider"></div>
+      <div class="sec-title" style="margin-top:1rem">Prove prenotate</div>
+      <div id="lista-prove"></div>
+    </div>
+
+    <!-- ABBONATI (nuova sezione ricerca) -->
+    <div id="a-abbonati" class="section">
+      <div class="sec-title">Cerca abbonato</div>
+      <div class="card" style="margin-bottom:1rem">
+        <div class="grid2" style="margin-bottom:10px">
+          <div><label>Nome</label><input type="text" id="search-nome" placeholder="Mario" oninput="renderAbbonatiFiltrati()"/></div>
+          <div><label>Cognome</label><input type="text" id="search-cogn" placeholder="Rossi" oninput="renderAbbonatiFiltrati()"/></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span id="search-count" class="meta"></span>
+          <button class="btn btn-sm btn-ghost" onclick="clearSearchAbbonati()" style="margin-left:auto">Azzera</button>
+        </div>
+      </div>
+      <div id="lista-abbonati-cerca"></div>
+    </div>
+
+    <!-- RECUPERI -->
+    <div id="a-richieste" class="section">
+      <div class="sec-title">Storico recuperi</div>
+      <div style="font-size:12px;color:var(--txt-muted);margin-bottom:12px">I recuperi vengono applicati automaticamente al calendario. Qui viene tenuto lo storico con data, ora e numero di recuperi per abbonato.</div>
+      <div id="lista-richieste"><div class="card"><div class="meta">Nessun recupero.</div></div></div>
+    </div>
+
+    <!-- CALENDARIO -->
+    <div id="a-calendario" class="section">
+      <div class="month-nav">
+        <button class="btn btn-sm" onclick="changeCalMonth(-1)">‹</button>
+        <span id="cal-month-label"></span>
+        <button class="btn btn-sm" onclick="changeCalMonth(1)">›</button>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--amber-bg);border-color:var(--amber-bd)"></div>Disponibile</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--red-bg);border-color:var(--red-bd)"></div>Completo</div>
+        <div class="legend-item"><div class="legend-dot" style="background:repeating-linear-gradient(45deg,var(--red-bg),var(--red-bg) 4px,#fcd5d5 4px,#fcd5d5 8px);border-color:var(--red-bd)"></div>Completo con recupero/prova</div>
+        <div class="legend-item"><div class="sala-dot" style="width:10px;height:10px;border-radius:50%;background:#2E7D32"></div>Rinnovo pagato</div>
+        <div class="legend-item"><div class="sala-dot" style="width:10px;height:10px;border-radius:50%;background:#C62828"></div>Rinnovo provvisorio</div>
+        <div class="legend-item"><div class="sala-dot" style="width:10px;height:10px;border-radius:50%;background:#0D47A1"></div>Prova</div>
+        <div class="legend-item"><div class="sala-dot" style="width:10px;height:10px;border-radius:50%;background:#7C3AED"></div>Recupero in ingresso</div>
+        <div class="legend-item"><div class="sala-dot" style="width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,#9E9E9E 50%,#C62828 50%)"></div>Assente — rinnovo provvisorio</div>
+        <div class="legend-item"><div class="sala-dot" style="width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,#9E9E9E 50%,#2E7D32 50%)"></div>Assente — ha pagato</div>
+      </div>
+      <div class="scroll-x"><div id="cal-admin"></div></div>
+    </div>
+
+    <!-- PANORAMICA -->
+    <div id="a-panoramica" class="section">
+      <div id="panoramica-content"></div>
+    </div>
+
+  </div>
+
+  <!-- USER -->
+  <div id="section-user" class="section">
+    <div id="user-info-card" class="card" style="margin-bottom:1rem"></div>
+    <div id="user-richiesta-attiva"></div>
+    <div id="user-alert-inline" class="alert alert-amber" style="display:none;margin-bottom:10px"></div>
+    <div id="cambio-panel"></div>
+  </div>
+</div>
+
+<!-- ════════════════════ MODALE MODIFICA ABBONATO ════════════════════ -->
+<div class="modal-overlay" id="modifica-modal" onclick="closeModificaModal(event)">
+  <div class="modal" style="max-width:500px;max-height:90vh;overflow-y:auto" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modifica-title">Modifica lezioni</div>
+        <div class="modal-sub" id="modifica-sub"></div>
+      </div>
+      <button class="modal-close" onclick="closeModificaModal(null)">✕</button>
+    </div>
+    <div id="modifica-body"></div>
+  </div>
+</div>
+
+<!-- ════════════════════ MODALE CONFERMA RIMOZIONE ════════════════════ -->
+<div class="modal-overlay" id="confirm-modal">
+  <div class="modal" style="max-width:360px">
+    <div class="modal-header" style="margin-bottom:.75rem">
+      <div class="modal-title" style="font-size:17px">Rimuovere abbonato?</div>
+    </div>
+    <div id="confirm-msg" style="font-size:13px;color:var(--txt-mid);margin-bottom:1.25rem;line-height:1.6"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeConfirmModal()">Annulla</button>
+      <button class="btn btn-danger btn-primary" id="confirm-ok-btn" style="background:var(--red-bg);border-color:var(--red-bd);color:var(--red-txt)">Rimuovi</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ MODALE SLOT ════════════════════ -->
+<div class="modal-overlay" id="slot-modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modal-title">Lunedì 07:00</div>
+        <div class="modal-sub" id="modal-sub"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal(null)">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<script>
+// ═══════════════════ CONSTANTS ═══════════════════
+const DAYS=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+const DAYS_SHORT=['Lun','Mar','Mer','Gio','Ven','Sab'];
+const SL_LF=['07:00','08:00','09:00','10:00','11:00','12:00'];
+const SL_PM=['13:30','14:30','15:30','16:30','17:30','18:30','19:30'];
+const SL_SAB=['10:00','11:00','12:00','13:00'];
+const MAX_SUP=4; // Sala Superiore
+const MAX_INF=3; // Sala Inferiore
+const MAX_SAB=4; // Sabato – solo sala superiore (4 posti)
+const ADMIN_CODE='ydrapilates';
+
+function getSlots(di){return di===5?SL_SAB:[...SL_LF,...SL_PM];}
+function isSabato(di){return di===5;}
+// Posti per sala: Sabato solo Superiore
+function maxSup(di){return MAX_SUP;}
+// Slot sala inferiore disabilitati per giorno (di) e orario
+const INF_DISABLED={
+  0:['09:00','19:30'], // Lunedì
+  1:['09:00','18:30'], // Martedì
+  2:['18:30'],         // Mercoledì
+  3:['09:00','18:30'], // Giovedì
+  4:['09:00'],         // Venerdì
+};
+function maxInf(di,slot){
+  if(isSabato(di))return 0;
+  if(slot&&INF_DISABLED[di]&&INF_DISABLED[di].includes(slot))return 0;
+  return MAX_INF;
+}
+function maxTot(di,slot){return maxSup(di)+maxInf(di,slot);}
+function nextHour(o){const[h,m]=o.split(':').map(Number);return String(h+1).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+function slotKey(g,o){return g+'|'+o;}
+function generatePin(){return String(Math.floor(1000+Math.random()*9000));}
+
+// ═══════════════════ FESTIVITÀ ═══════════════════
+// Calcolo Pasqua (algoritmo di Butcher)
+function calcolaPasqua(year){
+  const a=year%19,b=Math.floor(year/100),c=year%100;
+  const d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25);
+  const g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30;
+  const i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7;
+  const m=Math.floor((a+11*h+22*l)/451);
+  const month=Math.floor((h+l-7*m+114)/31);
+  const day=((h+l-7*m+114)%31)+1;
+  return new Date(year,month-1,day);
+}
+
+// Restituisce Set di stringhe 'YYYY-MM-DD' delle festività per l'anno dato
+function getFestivita(year){
+  const fest=new Set();
+  const add=(m,d)=>fest.add(year+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'));
+  // Fisse
+  add(1,1);   // Capodanno
+  add(1,6);   // Epifania
+  add(4,25);  // Liberazione
+  add(5,1);   // Festa dei Lavoratori
+  add(6,2);   // Repubblica
+  add(8,15);  // Ferragosto
+  add(11,1);  // Ognissanti
+  add(12,8);  // Immacolata
+  add(12,25); // Natale
+  add(12,26); // Santo Stefano
+  // Mobili
+  const pasqua=calcolaPasqua(year);
+  fest.add(pasqua.getFullYear()+'-'+String(pasqua.getMonth()+1).padStart(2,'0')+'-'+String(pasqua.getDate()).padStart(2,'0'));
+  const lunAlbis=new Date(pasqua); lunAlbis.setDate(lunAlbis.getDate()+1);
+  fest.add(lunAlbis.getFullYear()+'-'+String(lunAlbis.getMonth()+1).padStart(2,'0')+'-'+String(lunAlbis.getDate()).padStart(2,'0'));
+  return fest;
+}
+
+// Data della prossima occorrenza del giorno della settimana DAYS[di] nel mese/anno dati
+// Ritorna un array di tutte le date (oggetti Date) del giorno 'di' nel mese/anno
+function dateDelGiornoNelMese(di,year,month){
+  // DAYS[0]=Lunedì → JS getDay: Lun=1,Mar=2,...,Sab=6
+  const jsDay=[1,2,3,4,5,6][di];
+  const dates=[];
+  const d=new Date(year,month,1);
+  while(d.getMonth()===month){
+    if(d.getDay()===jsDay)dates.push(new Date(d));
+    d.setDate(d.getDate()+1);
+  }
+  return dates;
+}
+
+// Controlla se TUTTE le occorrenze del giorno 'di' nel mese cadono in festività
+// (usato per bloccare interi giorni nel pannello cambio mese corrente)
+// In realtà blocchiamo slot per slot: se ALMENO UNA occorrenza non è festiva lo slot è ok
+// Restituisce true se il giorno 'di' in quel mese non ha NESSUNA data non festiva
+function giornoInteramenteFestivo(di,year,month){
+  const fest=getFestivita(year);
+  const dates=dateDelGiornoNelMese(di,year,month);
+  return dates.length>0&&dates.every(d=>{
+    const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    return fest.has(k);
+  });
+}
+
+// Controlla se UN DETERMINATO giorno della settimana nel mese ha almeno un'occorrenza festiva
+// → restituisce le date festive come stringhe leggibili per tooltip
+function occorrenzeFestiveDelGiorno(di,year,month){
+  const fest=getFestivita(year);
+  const dates=dateDelGiornoNelMese(di,year,month);
+  return dates.filter(d=>{
+    const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    return fest.has(k);
+  }).map(d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'long'}));
+}
+
+// True se il giorno 'di' ha ALMENO un'occorrenza festiva nel mese (non tutte)
+function hasFestivitaParziale(di,year,month){
+  return occorrenzeFestiveDelGiorno(di,year,month).length>0;
+}
+
+// Stringa tooltip festività per un giorno
+function tooltipFestivita(di,year,month){
+  const fest=occorrenzeFestiveDelGiorno(di,year,month);
+  if(!fest.length)return '';
+  return '🔴 Festivo: '+fest.join(', ');
+}
+
+const now=new Date();
+let calYear=now.getFullYear(),calMonth=now.getMonth();
+
+// ═══════════════════ DATABASE ═══════════════════
+// sala: 'sup' | 'inf'
+const db={
+  abbonati:[],     // popolato da Firestore in real-time
+  richieste:[],    // popolato da Firestore in real-time
+  provvisori:{},   // popolato da Firestore in real-time
+  prove:[],        // popolato da Firestore in real-time
+  provvisoriPagamento:{} // popolato da Firestore in real-time
+};
+
+let currentUser=null,selTipoN=0,selTipologiaN='mensile',selNewSlot=null,selMySlot=null;
+
+window._appReady=false;
+
+// Aggiorna tutta la UI quando arrivano dati in real-time da Firestore
+function refreshUI(){
+  try{
+    renderCalAdmin();
+    renderRichieste();
+    if(currentUser&&currentUser.role==='admin'){
+      renderAbbonati();
+      renderAbbonatiFiltrati();
+      renderRichieste();
+      renderListaProve();
+    } else if(currentUser&&currentUser.role==='user'){
+      // Aggiorna i dati utente corrente (in caso di modifiche dall'admin)
+      const a=db.abbonati.find(x=>x.id===currentUser.id);
+      if(a){Object.assign(currentUser,a);}
+      renderUserPanel();
+    }
+  }catch(e){/* silenzioso se UI non ancora montata */}
+}
+
+// ═══════════════════ BOOKINGS ═══════════════════
+// Returns map: slotKey → {sup:{regular:[ids],recovery:[ids]}, inf:{regular:[ids],recovery:[ids]}}
+// weekOf: opzionale 'YYYY-MM-DD' - se passata, i recuperi con dataRecupero vengono contati
+//         solo se la loro data cade nella settimana (lun-sab) di weekOf.
+function getBookings(year,month,weekOf){
+  const map={};
+  const meseKey=year+'-'+String(month+1).padStart(2,'0');
+  let weekStart=null,weekEnd=null;
+  if(weekOf){
+    const d=new Date(weekOf);
+    const dow=d.getDay()===0?6:d.getDay()-1;
+    weekStart=new Date(d); weekStart.setDate(d.getDate()-dow);
+    weekEnd=new Date(weekStart); weekEnd.setDate(weekStart.getDate()+5);
+    weekStart.setHours(0,0,0,0); weekEnd.setHours(23,59,59,999);
+  }
+  db.abbonati.forEach(a=>{
+    const mInizio=a.mese||meseKey;
+    const mFine=a.meseFine||mInizio;
+    if(meseKey<mInizio||meseKey>mFine)return;
+    a.lezioni.forEach(l=>{
+      const provKey=a.id+':'+year+'-'+String(month+1).padStart(2,'0');
+      const prov=db.provvisori[provKey];
+      const lezioneKey=l.giorno+'|'+l.ora;
+      const isRec=prov&&prov.origKey===lezioneKey;
+      // Se il recupero ha una data esatta e filtriamo per settimana:
+      // lo contiamo solo se cade in quella settimana, altrimenti la lezione originale torna al suo slot
+      if(isRec&&weekStart&&prov.dataRecupero){
+        const dr=new Date(prov.dataRecupero); dr.setHours(12,0,0,0);
+        if(dr<weekStart||dr>weekEnd){
+          // Recupero non in questa settimana: lezione originale presente normalmente
+          const k=slotKey(l.giorno,l.ora);
+          if(!map[k])map[k]={sup:{regular:[],recovery:[]},inf:{regular:[],recovery:[]}};
+          const sk=l.sala==='inf'?'inf':'sup';
+          if(!map[k][sk].regular.includes(a.id))map[k][sk].regular.push(a.id);
+          return;
+        }
+      }
+      const effG=isRec?prov.giorno:l.giorno;
+      const effO=isRec?prov.ora:l.ora;
+      const effSala=isRec?(prov.sala||l.sala):l.sala;
+
+      // Se è un recupero con data esatta, controllare se la fascia è già passata
+      if(isRec&&prov.dataRecupero){
+        const [ry,rm,rd]=prov.dataRecupero.split('-').map(Number);
+        const [rh]=effO.split(':').map(Number);
+        const recFine=new Date(ry,rm-1,rd,rh+1,0,0);
+        if(recFine<=new Date()){
+          // Recupero scaduto: la lezione originale ritorna al suo slot normale
+          const k=slotKey(l.giorno,l.ora);
+          if(!map[k])map[k]={sup:{regular:[],recovery:[]},inf:{regular:[],recovery:[]}};
+          const sk=l.sala==='inf'?'inf':'sup';
+          if(!map[k][sk].regular.includes(a.id))map[k][sk].regular.push(a.id);
+          return;
+        }
+      }
+      const k=slotKey(effG,effO);
+      if(!map[k])map[k]={sup:{regular:[],recovery:[]},inf:{regular:[],recovery:[]}};
+      const salaKey=effSala==='inf'?'inf':'sup';
+      if(isRec){if(!map[k][salaKey].recovery.includes(a.id))map[k][salaKey].recovery.push(a.id);}
+      else{if(!map[k][salaKey].regular.includes(a.id))map[k][salaKey].regular.push(a.id);}
+    });
+  });
+  return map;
+}
+
+// Restituisce mappa slotKey → {sup:[userId], inf:[userId]} degli abbonati ASSENTI (in recupero).
+// Questi slot mostrano un pallino grigio e bloccano l'accesso a recuperi/prove.
+function getAbsentSlots(year,month){
+  const map={};
+  const meseKey=year+'-'+String(month+1).padStart(2,'0');
+  db.abbonati.forEach(a=>{
+    const mInizio=a.mese||meseKey;
+    const mFine=a.meseFine||mInizio;
+    if(meseKey<mInizio||meseKey>mFine)return;
+    const provKey=a.id+':'+meseKey;
+    const prov=db.provvisori[provKey];
+    if(!prov)return;
+    a.lezioni.forEach(l=>{
+      const lezioneKey=l.giorno+'|'+l.ora;
+      if(prov.origKey!==lezioneKey)return;
+      // Se il recupero e' gia' concluso, lo slot e' gia' ripristinato: niente grigio
+      if(prov.dataRecupero&&prov.ora){
+        const [ry,rm,rd]=prov.dataRecupero.split('-').map(Number);
+        const [rh]=prov.ora.split(':').map(Number);
+        const recFine=new Date(ry,rm-1,rd,rh+1,0,0);
+        if(recFine<=new Date())return;
+      }
+      const k=slotKey(l.giorno,l.ora);
+      if(!map[k])map[k]={sup:[],inf:[]};
+      const sk=l.sala==='inf'?'inf':'sup';
+      if(!map[k][sk].includes(a.id))map[k][sk].push(a.id);
+    });
+  });
+  return map;
+}
+
+function slotOcc(slotData,sala){
+  const s=slotData?.[sala]||{regular:[],recovery:[]};
+  return s.regular.length+s.recovery.length;
+}
+function slotFull(slotData,sala,di,slot){
+  return sala==='sup'?slotOcc(slotData,'sup')>=maxSup(di):slotOcc(slotData,'inf')>=maxInf(di,slot);
+}
+function totOcc(slotData){return slotOcc(slotData,'sup')+slotOcc(slotData,'inf');}
+
+// posti liberi in una sala per un nuovo abbonato mensile.
+// Solo i "regular" occupano un posto fisso ogni settimana del mese;
+// recuperi e prove occupano uno slot specifico nel calendario ma
+// NON sottraggono un posto permanente all'abbonamento mensile.
+function postiLiberiSala(g,o,sala,year,month,excludeId){
+  const bk=getBookings(year,month);
+  const k=slotKey(g,o);
+  const slotData=bk[k]||{sup:{regular:[],recovery:[]},inf:{regular:[],recovery:[]}};
+  const di=DAYS.indexOf(g);
+  const max=sala==='sup'?maxSup(di):maxInf(di,o);
+  if(max===0)return 0;
+  const s=slotData[sala];
+  // Solo i regular contano come occupazione mensile fissa
+  const occExcl=s.regular.filter(id=>id!==excludeId).length;
+  return max-occExcl;
+}
+
+// True se questa settimana lo slot risulta pieno solo per via di recuperi/prove
+// (il posto mensile esiste, ma è temporaneamente occupato)
+function slotTemporaneamentePieno(g,o,sala,year,month){
+  const bk=getBookings(year,month);
+  const k=slotKey(g,o);
+  const slotData=bk[k]||{sup:{regular:[],recovery:[]},inf:{regular:[],recovery:[]}};
+  const di=DAYS.indexOf(g);
+  const max=sala==='sup'?maxSup(di):maxInf(di,o);
+  if(max===0)return false;
+  const s=slotData[sala];
+  if(s.regular.length>=max)return false; // pieno di regular: non temporaneo
+  const meseKey=year+'-'+String(month+1).padStart(2,'0');
+  const prove=db.prove.filter(p=>p.giorno===g&&p.ora===o&&p.dataStr&&p.dataStr.startsWith(meseKey));
+  const totConExtras=s.regular.length+s.recovery.length+prove.length;
+  return totConExtras>=max; // pieno solo con recuperi/prove
+}
+
+// ═══════════════════ LOGIN ═══════════════════
+let loginTab='abbonato';
+function switchLoginTab(tab){
+  loginTab=tab;
+  document.getElementById('login-abbonato').style.display=tab==='abbonato'?'block':'none';
+  document.getElementById('login-admin').style.display=tab==='admin'?'block':'none';
+  const tA=document.getElementById('tab-abbonato');
+  const tD=document.getElementById('tab-admin');
+  tA.className='btn'+(tab==='abbonato'?' btn-primary':'');tA.style.flex='1';
+  tD.className='btn'+(tab==='admin'?' btn-primary':' btn-ghost');tD.style.flex='1';
+  document.getElementById('login-err').style.display='none';
+}
+function pinNav(el,idx,prefix){
+  const v=el.value.replace(/\D/g,'');el.value=v?v[0]:'';
+  if(v&&idx<3)document.getElementById('pa'+(idx+1))?.focus();
+}
+function getPin(){return[0,1,2,3].map(i=>document.getElementById('pa'+i)?.value||'').join('');}
+
+function doLogin(){
+  const err=document.getElementById('login-err');err.style.display='none';
+  if(loginTab==='admin'){
+    const code=document.getElementById('admin-code-input').value.trim();
+    if(code===ADMIN_CODE){currentUser={role:'admin'};showMain();}
+    else{err.style.display='block';err.textContent='Codice admin non corretto.';}
+  } else {
+    const nome=document.getElementById('ln-nome').value.trim().toLowerCase();
+    const cogn=document.getElementById('ln-cogn').value.trim().toLowerCase();
+    const pin=getPin();
+    if(!nome||!cogn||pin.length<4){err.style.display='block';err.textContent='Inserisci nome, cognome e PIN completo.';return;}
+    const ab=db.abbonati.find(a=>a.nome.toLowerCase()===nome&&a.cognome.toLowerCase()===cogn&&a.pin===pin);
+    if(ab){currentUser={role:'user',...ab};showMain();}
+    else{err.style.display='block';err.textContent='Dati non riconosciuti. Controlla nome, cognome e PIN.';}
+  }
+}
+function doLogout(){
+  currentUser=null;selTipoN=0;selNewSlot=null;selMySlot=null;
+  document.getElementById('login-screen').style.display='block';
+  document.getElementById('main-screen').style.display='none';
+  [0,1,2,3].forEach(i=>{const el=document.getElementById('pa'+i);if(el)el.value='';});
+  document.getElementById('ln-nome').value='';
+  document.getElementById('ln-cogn').value='';
+  document.getElementById('admin-code-input').value='';
+  document.getElementById('login-err').style.display='none';
+  switchLoginTab('abbonato');
+}
+function showMain(){
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('main-screen').style.display='block';
+  const lbl=new Date(calYear,calMonth,1).toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+  document.getElementById('month-display').textContent=lbl;
+  if(currentUser.role==='admin'){
+    document.getElementById('welcome-sub').textContent='Pannello amministrazione';
+    document.getElementById('section-admin').classList.add('active');
+    document.getElementById('section-user').classList.remove('active');
+    initMeseInput();renderAbbonati();renderRichieste();
+  } else {
+    const a=db.abbonati.find(x=>x.id===currentUser.id);
+    document.getElementById('welcome-sub').textContent='Ciao, '+a.nome+'!';
+    document.getElementById('section-user').classList.add('active');
+    document.getElementById('section-admin').classList.remove('active');
+    renderUserPanel();
+  }
+}
+
+// ═══════════════════ ADMIN: ABBONATI ═══════════════════
+function initMeseInput(){
+  // mese scelto tramite modale al momento del salvataggio
+}
+function selTipo(n,btn){
+  selTipoN=n;
+  document.querySelectorAll('.tipo-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById('giorni-orari-form').style.display='block';
+  const inp=document.getElementById('slot-inputs');inp.innerHTML='';
+  for(let i=0;i<n;i++){
+    inp.innerHTML+=`
+    <div style="border:1px solid var(--beige-border);border-radius:10px;padding:10px 12px;margin-bottom:10px">
+      <div style="font-size:11px;font-weight:500;color:var(--txt-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Lezione ${i+1}</div>
+      <div class="grid2" style="margin-bottom:8px">
+        <div><label>Giorno</label>
+          <select id="ng-${i}" onchange="updateNOra(${i})">
+            <option value="">Seleziona</option>${DAYS.map(d=>'<option>'+d+'</option>').join('')}
+          </select>
+        </div>
+        <div><label>Orario</label><select id="no-${i}" onchange="updateSalaDisponibilita(${i})"><option value="">—</option></select></div>
+      </div>
+      <div id="sala-section-${i}" style="display:none">
+        <div id="sala-availability-banner-${i}" style="margin-bottom:8px"></div>
+        <label>Sala</label>
+        <div style="display:flex;gap:8px;margin-top:4px" id="sala-wrap-${i}">
+          <button type="button" class="sala-btn" id="sala-sup-${i}" onclick="selSala(${i},'sup')">
+            <div style="font-size:12px;font-weight:500">&#128314; Sala Superiore</div>
+            <div class="sala-info">4 reformer &mdash; 4 posti</div>
+          </button>
+          <button type="button" class="sala-btn" id="sala-inf-${i}" onclick="selSala(${i},'inf')">
+            <div style="font-size:12px;font-weight:500">&#128315; Sala Inferiore</div>
+            <div class="sala-info">3 reformer &mdash; 3 posti</div>
+          </button>
+        </div>
+        <div id="sala-posti-${i}" class="meta" style="margin-top:5px"></div>
+      </div>
+    </div>`;
+  }
+}
+function selSala(i,sala){
+  document.getElementById('sala-sup-'+i).className='sala-btn'+(sala==='sup'?' sel-sup':'');
+  document.getElementById('sala-inf-'+i).className='sala-btn'+(sala==='inf'?' sel-inf':'');
+  document.getElementById('sala-sup-'+i).dataset.sel=sala==='sup'?'1':'';
+  document.getElementById('sala-inf-'+i).dataset.sel=sala==='inf'?'1':'';
+}
+function getSalaSelected(i){
+  if(document.getElementById(`sala-sup-${i}`)?.dataset.sel==='1')return 'sup';
+  if(document.getElementById(`sala-inf-${i}`)?.dataset.sel==='1')return 'inf';
+  return null;
+}
+function selTipologia(t,btn){
+  selTipologiaN=t;
+  document.querySelectorAll('#tipologia-btns .tipo-btn').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function updateNOra(i){
+  const g=document.getElementById('ng-'+i).value;
+  const os=document.getElementById('no-'+i);
+  os.innerHTML='<option value="">Seleziona</option>';
+  // Nasconde la sezione sala finché non si sceglie anche l'orario
+  const salaSection=document.getElementById('sala-section-'+i);
+  if(salaSection)salaSection.style.display='none';
+  const idx=DAYS.indexOf(g);if(idx<0)return;
+  getSlots(idx).forEach(s=>os.innerHTML+='<option>'+s+'</option>');
+}
+
+// Chiamata quando si seleziona l'orario: mostra la sezione sala con i banner di disponibilità
+function updateSalaDisponibilita(i){
+  const g=document.getElementById('ng-'+i)?.value;
+  const o=document.getElementById('no-'+i)?.value;
+  const salaSection=document.getElementById('sala-section-'+i);
+  const banner=document.getElementById('sala-availability-banner-'+i);
+  if(!salaSection||!banner)return;
+  if(!g||!o){salaSection.style.display='none';return;}
+
+  const idx=DAYS.indexOf(g);
+  const isSab=idx===5;
+
+  const supBtn=document.getElementById('sala-sup-'+i);
+  const infBtn=document.getElementById('sala-inf-'+i);
+
+  // Reset stato bottoni
+  if(supBtn){supBtn.className='sala-btn';delete supBtn.dataset.sel;supBtn.style.opacity='';supBtn.style.pointerEvents='';}
+  if(infBtn){infBtn.className='sala-btn';delete infBtn.dataset.sel;}
+  if(isSab){infBtn.style.opacity='0.4';infBtn.style.pointerEvents='none';}
+  else{infBtn.style.opacity='';infBtn.style.pointerEvents='';}
+
+  // Usa la data corrente reale (non solo anno/mese)
+  const mesY=now.getFullYear(),mesM=now.getMonth();
+  const bk=getBookings(mesY,mesM);
+  const k=slotKey(g,o);
+  const sd=bk[k]||{sup:{regular:[],recovery:[]},inf:{regular:[],recovery:[]}};
+
+  // Calcola la prossima occorrenza del giorno g dalla data di oggi
+  function prossimaOccorrenza(){
+    const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    // Giorno JS del giorno selezionato: DAYS[0]=Lun(1)...DAYS[5]=Sab(6)
+    const jsDay=[1,2,3,4,5,6][idx];
+    const d=new Date(today);
+    const diff=(jsDay-d.getDay()+7)%7||7; // se oggi è quel giorno, va alla prossima settimana
+    d.setDate(d.getDate()+diff);
+    return d;
+  }
+
+  // Analisi sala: reg=posti fissi mensili, rec=recuperi questa settimana, prove=prove nel mese
+  function analisiSala(sala){
+    const maxP=sala==='sup'?maxSup(idx):maxInf(idx);
+    if(maxP===0)return null;
+    const reg=sd[sala].regular.length;
+    const rec=sd[sala].recovery.length;
+    const meseKey=mesY+'-'+String(mesM+1).padStart(2,'0');
+    const proveSlot=db.prove.filter(p=>p.giorno===g&&p.ora===o&&p.dataStr&&p.dataStr.startsWith(meseKey));
+    const prove=sala==='sup'?proveSlot.length:0; // prove sempre in sala sup
+    // Posti liberi per un NUOVO abbonamento: solo i regular occupano fisso
+    const liberiMensili=maxP-reg;
+    // Questa settimana nel calendario: lo slot potrebbe essere pieno per recuperi/prove
+    const totCalendario=reg+rec+prove;
+    const pienoCalendario=totCalendario>=maxP;
+    return{maxP,reg,rec,prove,liberiMensili,pienoCalendario};
+  }
+
+  const sup=analisiSala('sup');
+  const inf=isSab?null:analisiSala('inf');
+
+  function fmtData(d){
+    return d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+  }
+
+  // Aggiorna label posti sui bottoni: mostra posti mensili disponibili
+  function aggiornaLabelBottone(btn,nome,s,salaDis){
+    if(!btn||!s)return;
+    const icon=nome==='Superiore'?'&#128314;':'&#128315;';
+    if(salaDis){
+      btn.innerHTML='<div style="font-size:12px;font-weight:500">'+icon+' Sala '+nome+'</div><div class="sala-info" style="color:var(--red-txt)">Non disponibile</div>';
+      return;
+    }
+    const posti=s.liberiMensili>0
+      ?s.liberiMensili+' posto'+(s.liberiMensili>1?'i':'')+(s.liberiMensili>1?' liberi':' libero')
+      :'Completa';
+    const color=s.liberiMensili>0?'var(--green-txt)':'var(--red-txt)';
+    btn.innerHTML='<div style="font-size:12px;font-weight:500">'+icon+' Sala '+nome+'</div>'
+      +'<div class="sala-info" style="color:'+color+';font-weight:500">'+posti+'</div>'
+      +'<div class="sala-info">'+s.maxP+' reformer</div>';
+  }
+
+  aggiornaLabelBottone(supBtn,'Superiore',sup,false);
+  aggiornaLabelBottone(infBtn,'Inferiore',inf,isSab);
+
+  // Disabilita le sale PERMANENTEMENTE piene (regular >= max): non c'è posto mensile
+  if(sup&&sup.liberiMensili<=0){
+    supBtn.style.opacity='0.4';supBtn.style.pointerEvents='none';
+  }
+  if(inf&&inf.liberiMensili<=0&&!isSab){
+    infBtn.style.opacity='0.4';infBtn.style.pointerEvents='none';
+  }
+
+  // Blocco totale solo se nessuna sala ha posti mensili liberi
+  const supFullPerm=sup&&sup.liberiMensili<=0;
+  const infFullPerm=inf&&inf.liberiMensili<=0;
+  const tuttoFullPerm=supFullPerm&&(isSab||infFullPerm);
+
+  let bannerHtml='';
+
+  if(tuttoFullPerm){
+    bannerHtml='<div class="alert alert-red">⛔ Nessun posto disponibile in questo slot. Seleziona un altro giorno o orario.</div>';
+    banner.innerHTML=bannerHtml;
+    salaSection.style.display='block';
+    return;
+  }
+
+  // Banner avviso: il posto mensile esiste, ma questa settimana nel calendario
+  // lo slot risulta pieno per via di recuperi o prove → il posto sarà visibile dalla settimana successiva
+  const prossimaData=prossimaOccorrenza();
+  const prossimaLabel=fmtData(prossimaData);
+
+  function bannerTemporaneo(nome,s){
+    if(!s||s.liberiMensili<=0)return''; // già bloccata sopra
+    if(s.pienoCalendario){
+      const motivo=(s.rec>0&&s.prove>0)?'recuperi e prove':(s.rec>0?'una lezione di recupero':'una prova');
+      return '<div class="alert alert-amber">⚠️ <strong>Sala '+nome+':</strong> questa settimana lo slot è occupato da '+motivo
+        +'. Il posto sarà disponibile da <strong>'+prossimaLabel+'</strong>.</div>';
+    }
+    return'';
+  }
+
+  bannerHtml+=bannerTemporaneo('Superiore',sup);
+  if(!isSab)bannerHtml+=bannerTemporaneo('Inferiore',inf);
+
+  banner.innerHTML=bannerHtml;
+  salaSection.style.display='block';
+}
+
+// Helper: restituisce 'YYYY-MM' aggiungendo n mesi a 'YYYY-MM'
+function addMesi(meseStr,n){
+  const [y,m]=meseStr.split('-').map(Number);
+  const d=new Date(y,m-1+n,1);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+}
+
+// Helper: label mese leggibile da 'YYYY-MM'
+function meseLabel(meseStr){
+  const [y,m]=meseStr.split('-').map(Number);
+  return new Date(y,m-1,1).toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+}
+
+// Dati temporanei dell'abbonato in attesa di conferma mese
+let _pendingAbbonato=null;
+
+function addAbbonato(){
+  const nome=document.getElementById('new-nome').value.trim();
+  const cogn=document.getElementById('new-cogn').value.trim();
+  const tel=(document.getElementById('new-tel')?.value||'').trim();
+  const msg=document.getElementById('add-msg');
+  const pinResult=document.getElementById('pin-result');
+  pinResult.style.display='none';
+  if(!nome||!cogn||!selTipoN){msg.style.color='#8B2020';msg.textContent='Compila tutti i campi e scegli la frequenza.';return;}
+  const telPulito=tel.replace(/^\+39\s*/,'').trim();
+  if(!telPulito||tel==='+39'||tel==='+39 '){msg.style.color='#8B2020';msg.textContent='Il numero di telefono è obbligatorio.';return;}
+  const lezioni=[];
+  // Usiamo mese corrente come riferimento per controllo posti (verrà scelto dopo)
+  const meseCorrStr=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const meseSuccStr=addMesi(meseCorrStr,1);
+  for(let i=0;i<selTipoN;i++){
+    const g=document.getElementById('ng-'+i)?.value;
+    const o=document.getElementById('no-'+i)?.value;
+    const sala=getSalaSelected(i);
+    if(!g||!o){msg.style.color='#8B2020';msg.textContent='Seleziona tutti i giorni e orari.';return;}
+    if(!sala){msg.style.color='#8B2020';msg.textContent=`Seleziona la sala per la lezione ${i+1}.`;return;}
+    lezioni.push({giorno:g,ora:o,sala});
+  }
+  _pendingAbbonato={nome,cognome:cogn,tel,tipo:selTipoN,tipologia:selTipologiaN,lezioni,meseCorrStr,meseSuccStr};
+  // Apri modale scelta mese inizio
+  apriModaleMeseInizio();
+}
+
+function apriModaleMeseInizio(){
+  const p=_pendingAbbonato;
+  const titolo=document.querySelector('#confirm-modal .modal-title');
+  const okBtn=document.getElementById('confirm-ok-btn');
+  const msgEl=document.getElementById('confirm-msg');
+  if(titolo)titolo.textContent='Decorrenza abbonamento';
+  const mesiStr=p.tipologia==='trimestrale'?'3 mesi':'1 mese';
+  msgEl.innerHTML=`
+    <div style="margin-bottom:14px;font-size:13px;color:var(--txt-mid);line-height:1.6">
+      Abbonamento <strong>${p.tipologia}</strong> (${mesiStr}) per <strong>${p.nome} ${p.cognome}</strong>.<br>
+      Da quale mese deve avere decorrenza?
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--beige-border);border-radius:10px;cursor:pointer;background:var(--marble-mid)" id="opt-corrente">
+        <input type="radio" name="decorrenza" value="corrente" checked style="width:auto;margin:0"/>
+        <div>
+          <div style="font-size:13px;font-weight:500">Mese corrente</div>
+          <div style="font-size:11px;color:var(--txt-muted)">${meseLabel(p.meseCorrStr)}</div>
+        </div>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--beige-border);border-radius:10px;cursor:pointer;background:var(--marble-mid)" id="opt-successivo">
+        <input type="radio" name="decorrenza" value="successivo" style="width:auto;margin:0"/>
+        <div>
+          <div style="font-size:13px;font-weight:500">Mese successivo</div>
+          <div style="font-size:11px;color:var(--txt-muted)">${meseLabel(p.meseSuccStr)}</div>
+        </div>
+      </label>
+    </div>`;
+  okBtn.style.display='';
+  okBtn.textContent='Conferma';
+  okBtn.style.background='var(--accent)';
+  okBtn.style.borderColor='var(--accent)';
+  okBtn.style.color='#F7F4EF';
+  okBtn.onclick=function(){
+    const scelta=document.querySelector('input[name="decorrenza"]:checked')?.value||'corrente';
+    confermaAbbonato(scelta==='successivo'?_pendingAbbonato.meseSuccStr:_pendingAbbonato.meseCorrStr);
+  };
+  document.getElementById('confirm-modal').classList.add('open');
+}
+
+function confermaAbbonato(meseInizio){
+  const p=_pendingAbbonato;
+  if(!p)return;
+  // Calcola mese fine
+  const nMesi=p.tipologia==='trimestrale'?3:1;
+  const meseFine=addMesi(meseInizio,nMesi-1); // es. inizio Mag → fine Lug (3 mesi: Mag+Giu+Lug)
+  // Verifica posti per tutti i mesi coperti
+  const [mesIY,mesIM]=meseInizio.split('-').map(Number);
+  const msg=document.getElementById('add-msg');
+  for(let mn=0;mn<nMesi;mn++){
+    const checkYear=new Date(mesIY,mesIM-1+mn,1).getFullYear();
+    const checkMonth=new Date(mesIY,mesIM-1+mn,1).getMonth();
+    const meseStr=checkYear+'-'+String(checkMonth+1).padStart(2,'0');
+    for(const l of p.lezioni){
+      const lib=postiLiberiSalaPerMese(l.giorno,l.ora,l.sala,checkYear,checkMonth,null);
+      if(lib<=0){
+        closeConfirmModal();
+        const salaLabel=l.sala==='sup'?'Sala Superiore':'Sala Inferiore';
+        msg.style.color='#8B2020';
+        msg.textContent=`${salaLabel} completa per ${l.giorno} ${l.ora} nel mese ${meseLabel(meseStr)}.`;
+        return;
+      }
+    }
+  }
+  // Genera ID e PIN
+  const base=(p.nome.substring(0,3)+p.cognome.substring(0,3)).toUpperCase().replace(/[^A-Z]/g,'');
+  let id=base;let cnt=1;while(db.abbonati.find(a=>a.id===id)){id=base+cnt;cnt++;}
+  const pin=generatePin();
+  const nuovoAbb={id,nome:p.nome,cognome:p.cognome,pin,tel:p.tel||'',tipo:p.tipo,tipologia:p.tipologia,mese:meseInizio,meseFine,lezioni:p.lezioni,createdAt:Date.now()};
+  db.abbonati.push(nuovoAbb);
+  if(window._fs) window._fs.saveAbbonato(nuovoAbb);
+  _pendingAbbonato=null;
+  closeConfirmModal();
+  msg.style.color='#2D5A0E';
+  msg.textContent=`Abbonato aggiunto! Codice: ${id} · Abbonamento da ${meseLabel(meseInizio)} a ${meseLabel(meseFine)}.`;
+  document.getElementById('pin-result-val').textContent=pin;
+  document.getElementById('pin-result').style.display='flex';
+  ['new-nome','new-cogn','new-tel'].forEach(x=>{const el=document.getElementById(x);if(el)el.value='';});
+  selTipoN=0;selTipologiaN='mensile';
+  document.querySelectorAll('.tipo-btn').forEach(b=>b.classList.remove('sel'));
+  document.querySelectorAll('#tipologia-btns .tipo-btn').forEach(b=>b.classList.remove('sel'));
+  const tm=document.getElementById('tip-mensile');if(tm)tm.classList.add('sel');
+  document.getElementById('giorni-orari-form').style.display='none';
+  document.getElementById('slot-inputs').innerHTML='';
+  renderAbbonati();renderCalAdmin();
+}
+
+// Posti liberi per abbonamento nel mese dato: solo i regular contano come occupazione fissa.
+// Recuperi e prove non sottraggono un posto mensile permanente.
+function postiLiberiSalaPerMese(g,o,sala,year,month,excludeId){
+  const bk=getBookings(year,month);
+  const k=slotKey(g,o);
+  const slotData=bk[k]||{sup:{regular:[],recovery:[]},inf:{regular:[],recovery:[]}};
+  const di=DAYS.indexOf(g);
+  const max=sala==='sup'?maxSup(di):maxInf(di,o);
+  if(max===0)return 0;
+  const s=slotData[sala];
+  // Solo regular: i recuperi non occupano un posto mensile fisso
+  const occExcl=s.regular.filter(id=>id!==excludeId).length;
+  return max-occExcl;
+}
+
+function renderAbbonati(){
+  const c=document.getElementById('lista-abbonati');
+  if(!db.abbonati.length){c.innerHTML='<div class="meta">Nessun abbonato.</div>';return;}
+  const ultimi=[...db.abbonati]
+    .sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))
+    .slice(0,3);
+  const totale=db.abbonati.length;
+  const headerHtml=totale>3
+    ?`<div class="meta" style="margin-bottom:10px;font-size:11px">Ultimi 3 abbonati su ${totale} totali — vai su <em>Abbonati</em> per la lista completa.</div>`
+    :'';
+  c.innerHTML=headerHtml+ultimi.map(a=>{
+    const lezioniHtml=a.lezioni.map(l=>{
+      const salaLabel=l.sala==='sup'?'Sala Superiore':'Sala Inferiore';
+      const salaClass=l.sala==='sup'?'badge-sup':'badge-inf';
+      return `<div style="display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap">
+        <span style="font-size:13px;font-weight:500;font-family:var(--font-serif)">${l.giorno} · ${l.ora}–${nextHour(l.ora)}</span>
+        <span class="badge ${salaClass}">${salaLabel}</span>
+      </div>`;
+    }).join('');
+    return `<div class="card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="avatar" style="margin-top:2px">${a.nome[0]}${a.cognome[0]}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+            <span style="font-size:14px;font-weight:500;color:var(--txt)">${a.nome} ${a.cognome}</span>
+            <span class="badge badge-blue">${a.tipo}×/settimana</span>
+            <span class="badge badge-amber">${a.tipologia==='trimestrale'?'Trimestrale':'Mensile'}</span>
+          </div>
+          <div class="meta" style="margin-bottom:6px">${a.id} · PIN: <strong>${a.pin}</strong>${a.tel?' · 📞 '+a.tel:''} · Dal <strong>${meseLabel(a.mese)}</strong>${a.meseFine&&a.meseFine!==a.mese?' al <strong>'+meseLabel(a.meseFine)+'</strong>':''}</div>
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--txt-muted);font-weight:500;margin-bottom:2px">Lezioni fisse</div>
+          ${lezioniHtml}
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:12px;justify-content:flex-end">
+        <button class="btn btn-sm btn-danger" onclick="removeAbbonatoConferma('${a.id}')">Rimuovi</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+function removeAbbonatoConferma(id){
+  const a=db.abbonati.find(x=>x.id===id);
+  const nome=a?`${a.nome} ${a.cognome}`:id;
+  document.getElementById('confirm-msg').innerHTML=
+    `Stai per rimuovere <strong>${nome}</strong>.<br>Tutti i suoi posti verranno liberati e i suoi recuperi eliminati.`;
+  document.getElementById('confirm-ok-btn').onclick=function(){
+    db.abbonati=db.abbonati.filter(a=>a.id!==id);
+    Object.keys(db.provvisori).forEach(k=>{if(k.startsWith(id+':')){
+      if(window._fs)window._fs.deleteProvvisorio(k);
+      delete db.provvisori[k];
+    }});
+    db.richieste=db.richieste.filter(r=>r.userId!==id);
+    if(window._fs){window._fs.deleteAbbonato(id);window._fs.deleteRichiesteByUser(id);}
+    closeConfirmModal();
+    renderAbbonati();renderAbbonatiFiltrati();renderRichieste();renderCalAdmin();
+  };
+  document.getElementById('confirm-modal').classList.add('open');
+}
+function closeConfirmModal(){
+  document.getElementById('confirm-modal').classList.remove('open');
+  // reset titolo e stile bottone per uso successivo
+  const titleEl=document.querySelector('#confirm-modal .modal-title');
+  const okBtn=document.getElementById('confirm-ok-btn');
+  if(titleEl)titleEl.textContent='Rimuovere abbonato?';
+  if(okBtn){okBtn.textContent='Rimuovi';okBtn.style.background='';okBtn.style.borderColor='';okBtn.style.color='';okBtn.style.display='';}
+}
+
+function renderAbbonatiFiltrati(){
+  const nomeF=(document.getElementById('search-nome')?.value||'').trim().toLowerCase();
+  const cognF=(document.getElementById('search-cogn')?.value||'').trim().toLowerCase();
+  const filtrati=db.abbonati.filter(a=>{
+    const nOk=!nomeF||a.nome.toLowerCase().includes(nomeF);
+    const cOk=!cognF||a.cognome.toLowerCase().includes(cognF);
+    return nOk&&cOk;
+  });
+  const cnt=document.getElementById('search-count');
+  if(cnt){
+    if(nomeF||cognF)cnt.textContent=`${filtrati.length} risultat${filtrati.length===1?'o':'i'} su ${db.abbonati.length} abbonati`;
+    else cnt.textContent=`${db.abbonati.length} abbonati totali`;
+  }
+  const c=document.getElementById('lista-abbonati-cerca');
+  if(!c)return;
+  if(!filtrati.length){
+    c.innerHTML='<div class="card"><div class="meta">'+(nomeF||cognF?'Nessun abbonato trovato con questi criteri.':'Nessun abbonato registrato.')+'</div></div>';
+    return;
+  }
+
+  // calcola mese successivo per rinnovo
+  const nextMeseStr=()=>{
+    const d=new Date(calYear,calMonth+1,1);
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  };
+
+  c.innerHTML=filtrati.map(a=>{
+    // Lezioni fisse
+    const lezioniHtml=a.lezioni.map(l=>{
+      const salaLabel=l.sala==='sup'?'Sala Superiore':'Sala Inferiore';
+      const salaClass=l.sala==='sup'?'badge-sup':'badge-inf';
+      return `<div style="display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap">
+        <span style="font-size:13px;font-weight:500;font-family:var(--font-serif)">${l.giorno} · ${l.ora}–${nextHour(l.ora)}</span>
+        <span class="badge ${salaClass}">${salaLabel}</span>
+      </div>`;
+    }).join('');
+
+    // Recuperi attivi questo mese
+    const meseKey=calYear+'-'+String(calMonth+1).padStart(2,'0');
+    const prov=db.provvisori[a.id+':'+meseKey];
+    const recuperoHtml=prov?`<div style="margin-top:8px;padding:8px 10px;background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:8px;font-size:12px;color:var(--amber-txt)">
+      <strong>Recupero questo mese:</strong> lezione del <em>${prov.origKey.split('|')[0]} ${prov.origKey.split('|')[1]}</em>
+      → spostata a <strong>${prov.giorno} · ${prov.ora}</strong>
+    </div>`:'';
+
+    // Mese successivo già rinnovato?
+    const nm=nextMeseStr();
+    const giàRinnovato=a.mese===nm||db.abbonati.some(x=>x.id!==a.id&&x.nome===a.nome&&x.cognome===a.cognome&&x.mese===nm);
+    const rinnovaBtn=giàRinnovato
+      ?`<span class="badge badge-green" style="padding:5px 10px">✓ Rinnovato</span>`
+      :`<button class="btn btn-sm" style="background:var(--green-bg);border-color:var(--green-bd);color:var(--green-txt)" onclick="rinnovaAbbonato('${a.id}')">↻ Rinnova</button>`;
+
+    return `<div class="card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="avatar" style="margin-top:2px">${a.nome[0]}${a.cognome[0]}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+            <span style="font-size:14px;font-weight:500;color:var(--txt)">${a.nome} ${a.cognome}</span>
+            <span class="badge badge-blue">${a.tipo}×/settimana</span>
+            <span class="badge badge-amber">${a.tipologia==='trimestrale'?'Trimestrale':'Mensile'}</span>
+          </div>
+          <div class="meta" style="margin-bottom:6px">${a.id} · PIN: <strong>${a.pin}</strong> · Dal <strong>${meseLabel(a.mese)}</strong>${a.meseFine&&a.meseFine!==a.mese?' al <strong>'+meseLabel(a.meseFine)+'</strong>':''}</div>
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--txt-muted);font-weight:500;margin-bottom:2px">Lezioni fisse</div>
+          ${lezioniHtml}
+          ${recuperoHtml}
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;justify-content:flex-end">
+        ${rinnovaBtn}
+        <button class="btn btn-sm" style="background:var(--marble-mid);border-color:var(--beige-border);color:var(--txt-mid)" onclick="rinnovaProvvisorio('${a.id}')">◇ Rinnovo provvisorio</button>
+        <button class="btn btn-sm btn-ghost" onclick="apriModifica('${a.id}')">✎ Modifica</button>
+        <button class="btn btn-sm btn-danger" onclick="removeAbbonatoConferma('${a.id}')">Rimuovi</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function clearSearchAbbonati(){
+  const n=document.getElementById('search-nome');const c=document.getElementById('search-cogn');
+  if(n)n.value='';if(c)c.value='';
+  renderAbbonatiFiltrati();
+}
+
+// ─── RINNOVA ────────────────────────────────────────────
+let _rinnovaId=null;
+
+function rinnovaAbbonato(id){
+  const a=db.abbonati.find(x=>x.id===id);
+  if(!a)return;
+  _rinnovaId=id;
+  const meseCorrStr=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const meseSuccStr=addMesi(meseCorrStr,1);
+  const titleEl=document.querySelector('#confirm-modal .modal-title');
+  const okBtn=document.getElementById('confirm-ok-btn');
+  const msgEl=document.getElementById('confirm-msg');
+  if(titleEl)titleEl.textContent='Rinnova abbonamento';
+  msgEl.innerHTML=`
+    <div style="margin-bottom:12px;font-size:13px;color:var(--txt-mid);line-height:1.6">
+      Rinnovo per <strong>${a.nome} ${a.cognome}</strong>.<br>
+      Scegli la tipologia e la decorrenza del nuovo periodo.
+    </div>
+    <div style="margin-bottom:10px">
+      <div style="font-size:11px;color:var(--txt-muted);text-transform:uppercase;letter-spacing:.5px;font-weight:500;margin-bottom:6px">Tipologia</div>
+      <div style="display:flex;gap:8px">
+        <label style="flex:1;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1.5px solid var(--beige-border);border-radius:10px;cursor:pointer;background:var(--marble-mid)">
+          <input type="radio" name="rinn-tipo" value="mensile" ${a.tipologia!=='trimestrale'?'checked':''} style="width:auto;margin:0"/>
+          <div><div style="font-size:13px;font-weight:500">Mensile</div><div style="font-size:10px;color:var(--txt-muted)">1 mese</div></div>
+        </label>
+        <label style="flex:1;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1.5px solid var(--beige-border);border-radius:10px;cursor:pointer;background:var(--marble-mid)">
+          <input type="radio" name="rinn-tipo" value="trimestrale" ${a.tipologia==='trimestrale'?'checked':''} style="width:auto;margin:0"/>
+          <div><div style="font-size:13px;font-weight:500">Trimestrale</div><div style="font-size:10px;color:var(--txt-muted)">3 mesi</div></div>
+        </label>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;color:var(--txt-muted);text-transform:uppercase;letter-spacing:.5px;font-weight:500;margin-bottom:6px">Decorrenza</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <label style="display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid var(--beige-border);border-radius:10px;cursor:pointer;background:var(--marble-mid)">
+          <input type="radio" name="rinn-dec" value="corrente" checked style="width:auto;margin:0"/>
+          <div><div style="font-size:13px;font-weight:500">Mese corrente</div><div style="font-size:11px;color:var(--txt-muted)">${meseLabel(meseCorrStr)}</div></div>
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid var(--beige-border);border-radius:10px;cursor:pointer;background:var(--marble-mid)">
+          <input type="radio" name="rinn-dec" value="successivo" style="width:auto;margin:0"/>
+          <div><div style="font-size:13px;font-weight:500">Mese successivo</div><div style="font-size:11px;color:var(--txt-muted)">${meseLabel(meseSuccStr)}</div></div>
+        </label>
+      </div>
+    </div>`;
+  okBtn.style.display='';
+  okBtn.textContent='Conferma rinnovo';
+  okBtn.style.background='var(--accent)';
+  okBtn.style.borderColor='var(--accent)';
+  okBtn.style.color='#F7F4EF';
+  okBtn.onclick=function(){
+    const nuovaTipo=document.querySelector('input[name="rinn-tipo"]:checked')?.value||a.tipologia||'mensile';
+    const dec=document.querySelector('input[name="rinn-dec"]:checked')?.value||'corrente';
+    const meseInizio=dec==='successivo'?meseSuccStr:meseCorrStr;
+    confermaRinnovo(id,meseInizio,nuovaTipo);
+  };
+  document.getElementById('confirm-modal').classList.add('open');
+}
+
+function confermaRinnovo(id,meseInizio,nuovaTipo){
+  const a=db.abbonati.find(x=>x.id===id);
+  if(!a)return;
+  const nMesi=nuovaTipo==='trimestrale'?3:1;
+  const meseFine=addMesi(meseInizio,nMesi-1);
+  const [mesIY,mesIM]=meseInizio.split('-').map(Number);
+  const conflitti=[];
+  for(let mn=0;mn<nMesi;mn++){
+    const checkDate=new Date(mesIY,mesIM-1+mn,1);
+    const checkYear=checkDate.getFullYear();
+    const checkMonth=checkDate.getMonth();
+    const meseStr=checkYear+'-'+String(checkMonth+1).padStart(2,'0');
+    a.lezioni.forEach(l=>{
+      const lib=postiLiberiSalaPerMese(l.giorno,l.ora,l.sala,checkYear,checkMonth,a.id);
+      if(lib<=0)conflitti.push(l.giorno+' '+l.ora+' — '+meseLabel(meseStr));
+    });
+  }
+  if(conflitti.length){
+    const msgEl=document.getElementById('confirm-msg');
+    const okBtn=document.getElementById('confirm-ok-btn');
+    msgEl.innerHTML='<div style="color:var(--red-txt);font-size:13px;margin-bottom:8px">⚠️ Impossibile rinnovare: posti esauriti in:</div>'
+      +'<div style="font-size:12px;color:var(--red-txt)">'+conflitti.map(c=>'• '+c).join('<br>')+'</div>';
+    okBtn.style.display='none';
+    return;
+  }
+  a.mese=meseInizio;
+  a.meseFine=meseFine;
+  a.tipologia=nuovaTipo;
+  // Segna come "Ha pagato"
+  db.provvisoriPagamento[id]=true;
+  if(window._fs){window._fs.saveAbbonato(a);window._fs.setPagamento(id,true);}
+  // Elimina solo i provvisori dei mesi NUOVI la cui lezione di recupero è già scaduta.
+  // Se il recupero è ancora futuro/attivo, lo si preserva intatto.
+  for(let mn=0;mn<nMesi;mn++){
+    const d=new Date(mesIY,mesIM-1+mn,1);
+    const mk=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    const prov=db.provvisori[id+':'+mk];
+    if(prov){
+      // Controlla se la lezione di recupero è già terminata
+      let recuperoScaduto=false;
+      if(prov.dataRecupero&&prov.ora){
+        const [ry,rm,rd]=prov.dataRecupero.split('-').map(Number);
+        const [rh]=prov.ora.split(':').map(Number);
+        const recFine=new Date(ry,rm-1,rd,rh+1,0,0);
+        recuperoScaduto=recFine<=new Date();
+      } else {
+        // Nessuna data esatta: considera scaduto (sicurezza)
+        recuperoScaduto=true;
+      }
+      if(recuperoScaduto){
+        if(window._fs)window._fs.deleteProvvisorio(id+':'+mk);
+        delete db.provvisori[id+':'+mk];
+      }
+      // Altrimenti lo si lascia intatto: il recupero è ancora attivo
+    }
+  }
+  db.richieste=db.richieste.filter(r=>r.userId!==id||r.mese<meseInizio);
+  closeConfirmModal();
+  renderAbbonati();renderAbbonatiFiltrati();renderCalAdmin();
+}
+
+
+// ─── MODIFICA ────────────────────────────────────────────
+let modificaId=null;
+let modificaSlotsSel={}; // {i: {giorno, ora, sala}}
+
+function apriModifica(id){
+  const a=db.abbonati.find(x=>x.id===id);
+  if(!a)return;
+  modificaId=id;
+  modificaSlotsSel={};
+  // inizializza con lezioni attuali
+  a.lezioni.forEach((l,i)=>{ modificaSlotsSel[i]={giorno:l.giorno,ora:l.ora,sala:l.sala}; });
+
+  document.getElementById('modifica-title').textContent=`Modifica — ${a.nome} ${a.cognome}`;
+  document.getElementById('modifica-sub').textContent=`${a.tipo}× a settimana · abbonamento dal ${a.mese}`;
+  renderModificaBody(a);
+  document.getElementById('modifica-modal').classList.add('open');
+}
+
+function renderModificaBody(a){
+  const bk=getBookings(calYear,calMonth);
+  let html='';
+
+  // ── Campi anagrafica ──
+  html+=`<div style="border:1px solid var(--beige-border);border-radius:10px;padding:12px;margin-bottom:14px">
+    <div style="font-size:11px;font-weight:500;color:var(--txt-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Dati personali</div>
+    <div class="grid2" style="margin-bottom:10px">
+      <div><label>Nome</label><input type="text" id="mod-nome" value="${a.nome}" placeholder="Nome"/></div>
+      <div><label>Cognome</label><input type="text" id="mod-cogn" value="${a.cognome}" placeholder="Cognome"/></div>
+    </div>
+    <div><label>Numero di telefono</label><input type="tel" id="mod-tel" value="${a.tel||'+39 '}" placeholder="333 1234567" style="max-width:260px"/></div>
+  </div>`;
+  for(let i=0;i<a.tipo;i++){
+    const sel=modificaSlotsSel[i];
+    html+=`<div style="border:1px solid var(--beige-border);border-radius:10px;padding:12px;margin-bottom:12px">
+      <div style="font-size:11px;font-weight:500;color:var(--txt-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Lezione ${i+1}
+        ${sel?`<span class="badge badge-blue" style="margin-left:6px">${sel.giorno} ${sel.ora} — ${sel.sala==='sup'?'Sup':'Inf'}</span>`:''}
+      </div>`;
+
+    DAYS.forEach((d,di)=>{
+      const isFestivo=giornoInteramenteFestivo(di,calYear,calMonth);
+      const festTooltip=tooltipFestivita(di,calYear,calMonth);
+      const dayLabel=isFestivo
+        ?`<span style="color:var(--red-txt)">${d} 🔴</span>`
+        :festTooltip
+          ?`<span style="color:var(--amber-txt)" title="${festTooltip}">${d} ⚠️</span>`
+          :d;
+
+      const slots=getSlots(di);
+      const rowSlots=slots.map(slot=>{
+        const k=slotKey(d,slot);
+        const sd=bk[k]||{sup:{regular:[],recovery:[]},inf:{regular:[],recovery:[]}};
+        const isCurrentThisSlot=a.lezioni[i]&&a.lezioni[i].giorno===d&&a.lezioni[i].ora===slot;
+        const libSup=postiLiberiSala(d,slot,'sup',calYear,calMonth,a.id);
+        const libInf=(isSabato(di)||maxInf(di,slot)===0)?0:postiLiberiSala(d,slot,'inf',calYear,calMonth,a.id);
+        const isSel=sel&&sel.giorno===d&&sel.ora===slot;
+
+        // Se festivo blocca tutto
+        if(isFestivo){
+          return `<div style="display:flex;flex-direction:column;gap:3px;align-items:center">
+            <div style="font-size:9px;color:var(--txt-muted);white-space:nowrap">${slot}</div>
+            <div class="sala-mini sala-mini-full" title="Giorno festivo">🔴</div>
+            ${(!isSabato(di)&&maxInf(di,slot)>0)?`<div class="sala-mini sala-mini-full" title="Giorno festivo">🔴</div>`:'<div style="height:22px"></div>'}
+          </div>`;
+        }
+
+        let supCls='sala-mini'+(isSel&&sel.sala==='sup'?' sala-mini-sel-sup':'')+(libSup<=0&&!isCurrentThisSlot?' sala-mini-full':'');
+        let infCls='sala-mini'+(isSel&&sel.sala==='inf'?' sala-mini-sel-inf':'')+(libInf<=0||isSabato(di)||maxInf(di,slot)===0?' sala-mini-full':'');
+        const supClick=(libSup>0||isCurrentThisSlot)?`onclick="selModificaSlot(${i},'${d}','${slot}','sup')"`:'' ;
+        const infClick=(!isSabato(di)&&maxInf(di,slot)>0&&(libInf>0||isCurrentThisSlot))?`onclick="selModificaSlot(${i},'${d}','${slot}','inf')"`:'' ;
+
+        return `<div style="display:flex;flex-direction:column;gap:3px;align-items:center">
+          <div style="font-size:9px;color:var(--txt-muted);white-space:nowrap">${slot}</div>
+          <div class="${supCls}" title="Sala Sup · ${libSup} lib." ${supClick}>▲${libSup}</div>
+          ${(!isSabato(di)&&maxInf(di,slot)>0)?`<div class="${infCls}" title="Sala Inf · ${libInf} lib." ${infClick}>▼${libInf}</div>`:'<div style="height:22px"></div>'}
+        </div>`;
+      }).join('');
+
+      html+=`<div style="margin-bottom:8px">
+        <div style="font-size:10px;color:var(--txt-muted);font-weight:500;margin-bottom:4px">${d}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px">${rowSlots}</div>
+      </div>`;
+    });
+    html+=`</div>`;
+  }
+
+  html+=`<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+    <button class="btn btn-ghost" onclick="closeModificaModal(null)">Annulla</button>
+    <button class="btn btn-primary" onclick="salvaModifica()">Salva modifiche</button>
+  </div>`;
+
+  document.getElementById('modifica-body').innerHTML=html;
+}
+
+function selModificaSlot(i,giorno,ora,sala){
+  modificaSlotsSel[i]={giorno,ora,sala};
+  const a=db.abbonati.find(x=>x.id===modificaId);
+  if(a)renderModificaBody(a);
+}
+
+function salvaModifica(){
+  const a=db.abbonati.find(x=>x.id===modificaId);
+  if(!a)return;
+  // Salva dati anagrafici
+  const nuovoNome=(document.getElementById('mod-nome')?.value||'').trim();
+  const nuovoCogn=(document.getElementById('mod-cogn')?.value||'').trim();
+  const nuovoTel=(document.getElementById('mod-tel')?.value||'').trim();
+  if(!nuovoNome||!nuovoCogn){alert('Nome e cognome sono obbligatori.');return;}
+  // verifica che tutti gli slot siano selezionati
+  for(let i=0;i<a.tipo;i++){
+    if(!modificaSlotsSel[i]){
+      alert(`Seleziona lo slot per la lezione ${i+1}`);return;
+    }
+  }
+  // verifica duplicati nello stesso slot+sala
+  const keys=[];
+  for(let i=0;i<a.tipo;i++){
+    const s=modificaSlotsSel[i];
+    const k=s.giorno+'|'+s.ora+'|'+s.sala;
+    if(keys.includes(k)){
+      alert('Hai selezionato lo stesso slot e sala due volte.');return;
+    }
+    keys.push(k);
+  }
+  // applica
+  a.nome=nuovoNome;
+  a.cognome=nuovoCogn;
+  a.tel=nuovoTel;
+  a.lezioni=Array.from({length:a.tipo},(_,i)=>({...modificaSlotsSel[i]}));
+  // elimina provvisori (le lezioni sono cambiate)
+  Object.keys(db.provvisori).forEach(k=>{if(k.startsWith(modificaId+':')){
+    if(window._fs)window._fs.deleteProvvisorio(k);
+    delete db.provvisori[k];
+  }});
+  db.richieste=db.richieste.filter(r=>r.userId!==modificaId);
+  if(window._fs){window._fs.saveAbbonato(a);window._fs.deleteRichiesteByUser(modificaId);}
+  closeModificaModal(null);
+  renderAbbonati();renderAbbonatiFiltrati();renderCalAdmin();
+}
+
+function closeModificaModal(e){
+  if(e===null||e.target===document.getElementById('modifica-modal'))
+    document.getElementById('modifica-modal').classList.remove('open');
+}
+
+// ═══════════════════ ADMIN: RICHIESTE ═══════════════════
+function renderRichieste(){
+  const c=document.getElementById('lista-richieste');
+  const badge=document.getElementById('req-badge');
+  badge.textContent=db.richieste.length?`(${db.richieste.length})`:'';
+  if(!db.richieste.length){c.innerHTML='<div class="card"><div class="meta">Nessun recupero registrato.</div></div>';return;}
+
+  // Conta recuperi per persona
+  const conteggioPerPersona={};
+  db.richieste.forEach(r=>{
+    conteggioPerPersona[r.userId]=(conteggioPerPersona[r.userId]||0)+1;
+  });
+
+  // Ordina dal più recente
+  const sorted=[...db.richieste].sort((a,b)=>(b.timestampMs||0)-(a.timestampMs||0));
+
+  c.innerHTML=sorted.map((r,i)=>{
+    const a=db.abbonati.find(x=>x.id===r.userId);
+    const nome=a?`${a.nome} ${a.cognome}`:r.userId;
+    const conta=conteggioPerPersona[r.userId]||1;
+    const contaBadge=conta>1?`<span class="badge badge-amber" style="margin-left:6px">${conta}× recuperi</span>`:'';
+    return `<div class="card" style="margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:8px">
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:500;color:var(--txt);margin-bottom:3px">${nome}${contaBadge}</div>
+          <div class="meta">
+            Lezione <strong>${r.origGiorno} ${r.origOra}</strong>
+            <span style="margin:0 4px;color:var(--txt-muted)">→</span>
+            recuperata il <strong>${r.aGiorno} ${r.aOra}</strong>
+            <span class="badge badge-green" style="margin-left:4px">✓ Applicato</span>
+          </div>
+          ${r.timestamp?`<div class="meta" style="margin-top:3px;font-size:11px">🕐 ${r.timestamp} &nbsp;·&nbsp; Mese: ${r.mese}</div>`:`<div class="meta" style="margin-top:2px">Mese: ${r.mese}</div>`}
+        </div>
+      </div></div>`;
+  }).join('');
+}
+
+// ═══════════════════ ADMIN: CALENDARIO ═══════════════════
+function changeCalMonth(d){
+  calMonth+=d;
+  if(calMonth>11){calMonth=0;calYear++;}
+  if(calMonth<0){calMonth=11;calYear--;}
+  const lbl=new Date(calYear,calMonth,1).toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+  const cl=document.getElementById('cal-month-label');if(cl)cl.textContent=lbl;
+  document.getElementById('month-display').textContent=lbl;
+  renderCalAdmin();
+}
+
+function renderCalAdmin(){
+  const lbl=document.getElementById('cal-month-label');
+  if(lbl)lbl.textContent=new Date(calYear,calMonth,1).toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+  const bk=getBookings(calYear,calMonth);
+  const c=document.getElementById('cal-admin');if(!c)return;
+
+  // Restituisce true se una prova (con dataStr+ora) è già passata (fascia oraria conclusa)
+  function provaScaduta(p){
+    if(!p.dataStr||!p.ora)return false;
+    const [py,pm,pd]=p.dataStr.split('-').map(Number);
+    const [ph]=p.ora.split(':').map(Number);
+    const fine=new Date(py,pm-1,pd,ph+1,0,0); // la lezione dura 1 ora
+    return fine<=now;
+  }
+
+  // Costruisce mappa dataStr → prove di quel giorno per confronto rapido
+  // Esclude le prove la cui fascia oraria è già conclusa
+  function provePerSlot(giorno,slot,year,month){
+    // tutte le prove che cadono nel giorno-nome della settimana E nel mese visualizzato
+    return db.prove.filter(p=>{
+      if(p.giorno!==giorno||p.ora!==slot)return false;
+      if(!p.dataStr)return false;
+      const [py,pm]=p.dataStr.split('-').map(Number);
+      if(py!==year||pm!==month+1)return false;
+      // Nasconde la prova dal calendario una volta che la fascia oraria è passata
+      return !provaScaduta(p);
+    });
+  }
+
+  // Mappa abbonati assenti (slot grigio = in recupero questa settimana)
+  const absentMap=getAbsentSlots(calYear,calMonth);
+
+  let html='<table class="cal-table"><thead><tr>';
+  html+='<th style="text-align:left;padding:6px 8px;white-space:nowrap">Orario</th>';
+  DAYS.forEach(d=>html+=`<th>${d.substring(0,3)}</th>`);
+  html+='</tr></thead><tbody>';
+
+  const allS=new Set();DAYS.forEach((_,i)=>getSlots(i).forEach(s=>allS.add(s)));
+  [...allS].sort().forEach(slot=>{
+    html+=`<tr><td style="padding:5px 8px;color:var(--txt-muted);white-space:nowrap;font-size:10px;font-weight:500">${slot}</td>`;
+    DAYS.forEach((d,di)=>{
+      const ss=getSlots(di);
+      if(!ss.includes(slot)){html+=`<td class="cal-td-empty"></td>`;return;}
+      const k=slotKey(d,slot);
+      const slotData=bk[k]||{sup:{regular:[],recovery:[]},inf:{regular:[],recovery:[]}};
+      // Abbonati assenti (pallino grigio) su questo slot
+      const absentData=absentMap[k]||{sup:[],inf:[]};
+      const supOcc=slotOcc(slotData,'sup');
+      const infOcc=slotOcc(slotData,'inf');
+      const prove=provePerSlot(d,slot,calYear,calMonth);
+      const proveCount=prove.length;
+      const tot=supOcc+infOcc+proveCount;
+      const maxT=maxTot(di,slot);
+      const isFull=tot>=maxT;
+      const hasRecovery=(slotData.sup.recovery.length+slotData.inf.recovery.length)>0;
+      const hasProva=proveCount>0;
+      // Conta solo abbonati "regular" (senza recuperi e senza prove)
+      const regularOnly=slotData.sup.regular.length+slotData.inf.regular.length;
+      let cellClass='cal-cell';
+      // Striato: completo MA solo grazie a recuperi/prove (senza di loro ci sarebbe ancora posto)
+      if(isFull&&(hasRecovery||hasProva)&&regularOnly<maxT)cellClass+=' cell-recovery';
+      // Rosso pieno: completo solo con abbonati regular
+      else if(isFull)cellClass+=' cell-full';
+      // Dots: verde=ha pagato, rosso=rinnovo provvisorio, grigio=assente/in recupero, viola=recupero in ingresso, blu=prova
+      let dotsHtml='';
+      function dotAbbonato(id){
+        const isPagato=db.provvisoriPagamento[id];
+        if(isPagato) return `<div class="sala-dot" style="background:#2E7D32"></div>`;
+        else return `<div class="sala-dot" style="background:#C62828"></div>`;
+      }
+      function dotAssente(id){
+        // Assente (in recupero): pallino metà grigio / metà colore rinnovo
+        const isPagato=db.provvisoriPagamento[id];
+        const coloreRinnovo=isPagato?'#2E7D32':'#C62828';
+        // SVG inline: semicerchio grigio a sx, semicerchio colore rinnovo a dx
+        return `<div class="sala-dot" style="background:linear-gradient(90deg,#9E9E9E 50%,${coloreRinnovo} 50%);opacity:.85"></div>`;
+      }
+      slotData.sup.regular.forEach(id=>dotsHtml+=dotAbbonato(id));
+      slotData.sup.recovery.forEach(()=>dotsHtml+=`<div class="sala-dot" style="background:#7C3AED"></div>`);
+      // Pallini mezzati: assenti in recupero (grigio=assente | colore=stato rinnovo)
+      absentData.sup.forEach(id=>dotsHtml+=dotAssente(id));
+      slotData.inf.regular.forEach(id=>dotsHtml+=dotAbbonato(id));
+      slotData.inf.recovery.forEach(()=>dotsHtml+=`<div class="sala-dot" style="background:#7C3AED"></div>`);
+      absentData.inf.forEach(id=>dotsHtml+=dotAssente(id));
+      prove.forEach(()=>dotsHtml+=`<div class="sala-dot" style="background:#0D47A1"></div>`);
+
+      html+=`<td><div class="${cellClass}" onclick="openSlotModal('${d}','${slot}',${calYear},${calMonth})">
+        <div class="cell-count">${tot}/${maxT}</div>
+        <div class="cell-subs">${dotsHtml||'<span style="font-size:9px;opacity:.4">—</span>'}</div>
+      </div></td>`;
+    });
+    html+='</tr>';
+  });
+  html+='</tbody></table>';
+  c.innerHTML=html;
+}
+
+// ═══════════════════ MODAL ═══════════════════
+function openSlotModal(giorno,ora,year,month){
+  const bk=getBookings(year,month);
+  const k=slotKey(giorno,ora);
+  const slotData=bk[k]||{sup:{regular:[],recovery:[]},inf:{regular:[],recovery:[]}};
+  const di=DAYS.indexOf(giorno);
+  const sup=slotData.sup;
+  const inf=slotData.inf;
+
+  // Prove che cadono in questo giorno-slot nel mese visualizzato
+  // Esclude le prove la cui fascia oraria è già conclusa
+  function _provaScaduta(p){
+    if(!p.dataStr||!p.ora)return false;
+    const [py2,pm2,pd2]=p.dataStr.split('-').map(Number);
+    const [ph2]=p.ora.split(':').map(Number);
+    const fine=new Date(py2,pm2-1,pd2,ph2+1,0,0);
+    return fine<=new Date();
+  }
+  const proveSlot=db.prove.filter(p=>{
+    if(p.giorno!==giorno||p.ora!==ora||!p.dataStr)return false;
+    const[py,pm]=p.dataStr.split('-').map(Number);
+    if(py!==year||pm!==month+1)return false;
+    return !_provaScaduta(p);
+  });
+
+  document.getElementById('modal-title').textContent=`${giorno} · ${ora}–${nextHour(ora)}`;
+  const meseStr=new Date(year,month,1).toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+  document.getElementById('modal-sub').textContent=meseStr;
+
+  // Abbonati assenti (pallino grigio) su questo slot
+  const absentMapModal=getAbsentSlots(year,month);
+  const absentDataModal=absentMapModal[slotKey(giorno,ora)]||{sup:[],inf:[]};
+
+  function personaRow(id,isRec,isAbsent){
+    const a=db.abbonati.find(x=>x.id===id);
+    const nome=a?`${a.nome} ${a.cognome}`:id;
+    const rec=isRec?`<span class="badge badge-red persona-badge-rec">Recupero</span>`:'';
+    const absent=isAbsent?`<span class="badge" style="background:#F5F5F5;color:#616161;border:1px solid #BDBDBD">Assente — slot libero</span>`:'';
+    const haPagato=(!isRec&&!isAbsent&&db.provvisoriPagamento[id])
+      ?`<span class="badge" style="background:#E8F5E9;color:#2E7D32;border:1px solid #81C784">✓ Ha pagato</span>`:'';
+    // Pallino: grigio=assente, viola=recupero in ingresso, verde=pagato, rosso=provvisorio
+    const dotStyle=isAbsent
+      ?(()=>{const cr=db.provvisoriPagamento[id]?'#2E7D32':'#C62828';return `background:linear-gradient(90deg,#9E9E9E 50%,${cr} 50%);opacity:.85`;})()
+      :isRec?'background:#7C3AED'
+      :db.provvisoriPagamento[id]?'background:#2E7D32':'background:#C62828';
+    return `<div class="persona-row" style="${isAbsent?'opacity:.65':''}">
+      <div class="persona-nome" style="flex:1;display:flex;align-items:center;gap:6px">
+        <div class="sala-dot" style="${dotStyle};flex-shrink:0"></div>
+        <span onclick="apriAbbonatoDACalendario('${id}')" style="cursor:pointer;background:var(--marble-mid);border:1px solid var(--beige-border);border-radius:6px;padding:2px 8px;color:var(--accent);font-size:13px;transition:background .15s" onmouseover="this.style.background='var(--beige-btn)'" onmouseout="this.style.background='var(--marble-mid)'">${nome}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">${haPagato}${rec}${absent}</div>
+    </div>`;
+  }
+
+  let html='';
+
+  // Sala Superiore
+  const proveCount=proveSlot.length;
+  const supTot=sup.regular.length+sup.recovery.length;
+  const supLib=maxSup(di)-(supTot+proveCount);
+  html+=`<div class="sala-block">
+    <div class="sala-header sala-header-sup">
+      <span class="sh-icon">🔺</span>
+      <span>Sala Superiore</span>
+      <span class="sh-posti">${supTot+proveCount}/${maxSup(di)} posti · ${supLib} liberi</span>
+    </div>`;
+  const absentSup=absentDataModal.sup||[];
+  const absentInf=absentDataModal.inf||[];
+  if(supTot===0&&proveCount===0&&absentSup.length===0){
+    html+=`<div class="sala-vuota">Nessuno prenotato</div>`;
+  } else {
+    sup.regular.forEach(id=>html+=personaRow(id,false,false));
+    sup.recovery.forEach(id=>html+=personaRow(id,true,false));
+    // Abbonati assenti (in recupero): pallino grigio, slot visibile ma libero per recuperi
+    absentSup.forEach(id=>html+=personaRow(id,false,true));
+    proveSlot.forEach(p=>{
+      html+=`<div class="persona-row">
+        <div class="persona-nome" style="flex:1;display:flex;align-items:center;gap:6px">
+          <div class="sala-dot" style="background:#0D47A1;flex-shrink:0"></div>
+          <span>${p.nome} ${p.cognome}${p.tel?' · 📞 '+p.tel:''}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+          <span class="badge" style="background:#EEEAF8;color:#3D2080;border:1px solid #A89ED8">Prova</span>
+        </div>
+      </div>`;
+    });
+  }
+  html+=`</div>`;
+
+  // Sala Inferiore (solo Lun–Ven, e solo se non disabilitata per questo slot)
+  if(!isSabato(di)&&maxInf(di,ora)>0){
+    const infTot=inf.regular.length+inf.recovery.length;
+    const infLib=maxInf(di,ora)-infTot;
+    html+=`<div class="sala-block">
+      <div class="sala-header sala-header-inf">
+        <span class="sh-icon">🔻</span>
+        <span>Sala Inferiore</span>
+        <span class="sh-posti">${infTot}/${maxInf(di,ora)} posti · ${infLib} liberi</span>
+      </div>`;
+    if(infTot===0&&absentInf.length===0){
+      html+=`<div class="sala-vuota">Nessuno prenotato</div>`;
+    } else {
+      inf.regular.forEach(id=>html+=personaRow(id,false,false));
+      inf.recovery.forEach(id=>html+=personaRow(id,true,false));
+      absentInf.forEach(id=>html+=personaRow(id,false,true));
+    }
+    html+=`</div>`;
+  }
+
+  document.getElementById('modal-body').innerHTML=html;
+  document.getElementById('slot-modal').classList.add('open');
+}
+function closeModal(e){
+  if(e===null||e.target===document.getElementById('slot-modal'))
+    document.getElementById('slot-modal').classList.remove('open');
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    document.getElementById('slot-modal').classList.remove('open');
+    document.getElementById('confirm-modal').classList.remove('open');
+    document.getElementById('modifica-modal').classList.remove('open');
+  }
+});
+
+// ═══════════════════ USER PANEL ═══════════════════
+function renderUserPanel(){
+  if(currentUser?.role!=='user')return;
+  const a=db.abbonati.find(x=>x.id===currentUser.id);
+  if(!a){document.getElementById('user-info-card').innerHTML='<div class="meta">Abbonato non trovato.</div>';return;}
+  const meseStr=new Date(calYear,calMonth,1).toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+  const provKey=a.id+':'+calYear+'-'+String(calMonth+1).padStart(2,'0');
+  const prov=db.provvisori[provKey];
+  const lStr=a.lezioni.map(l=>{
+    const origK=l.giorno+'|'+l.ora;
+    const salaLabel=l.sala==='sup'?'Sala Superiore':'Sala Inferiore';
+    if(prov&&prov.origKey===origK){
+      return `<div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="font-size:14px;font-weight:500;font-family:var(--font-serif)">${l.giorno} ${l.ora}</span>
+        <span class="meta">→ questa settimana:</span><strong>${prov.giorno} ${prov.ora}</strong>
+        <span class="badge badge-amber">Recupero</span>
+      </div>`;
+    }
+    const salaClass=l.sala==='sup'?'badge-sup':'badge-inf';
+    return `<div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span style="font-size:14px;font-weight:500;font-family:var(--font-serif)">${l.giorno} · ${l.ora}–${nextHour(l.ora)}</span>
+      <span class="badge ${salaClass}">${salaLabel}</span>
+    </div>`;
+  }).join('');
+  document.getElementById('user-info-card').innerHTML=`<div class="sec-title">Le tue lezioni — ${meseStr}</div>${lStr}`;
+
+  const applied=db.richieste.find(r=>r.userId===a.id&&r.stato==='applicata'&&r.mese===calYear+'-'+String(calMonth+1).padStart(2,'0'));
+  const raDiv=document.getElementById('user-richiesta-attiva');
+  if(applied){
+    raDiv.innerHTML=`<div class="alert alert-green">✅ Cambio effettuato: <strong>${applied.aGiorno} ${applied.aOra}</strong> (solo questa settimana).</div>`;
+  } else raDiv.innerHTML='';
+  renderCambioPanel(a);
+}
+
+// ─── stato cambio utente ────────────────────────────────
+// selMySlot = {giorno, ora, idx}   ← lezione dell'abbonato scelta al passo 1
+// selNewSlot = {g, o}              ← nuovo slot disponibile scelto al passo 2
+
+function getCurrentWeekDates(){
+  // Restituisce Set di 'YYYY-MM-DD' dei giorni Lun–Sab della settimana di riferimento.
+  // Se è sabato >= 18:00 oppure domenica → settimana SUCCESSIVA (lun prossimo → sab prossimo).
+  // Altrimenti → settimana corrente.
+  const today=new Date();
+  const jsDay=today.getDay(); // 0=Dom,1=Lun,...6=Sab
+  const h=today.getHours();
+  const isSabatoSera=jsDay===6&&h>=18;
+  const isDomenica=jsDay===0;
+  const useNextWeek=isSabatoSera||isDomenica;
+
+  let diffToMon;
+  if(useNextWeek){
+    // Trova il prossimo lunedì
+    if(isDomenica) diffToMon=1;           // dom → +1 = lun
+    else diffToMon=7-(jsDay-1);           // sab → +2 = lun prossimo
+  } else {
+    diffToMon=1-jsDay;       // lun della settimana corrente
+  }
+  const mon=new Date(today);mon.setDate(today.getDate()+diffToMon);
+  const dates=new Set();
+  for(let i=0;i<6;i++){
+    const d=new Date(mon);d.setDate(mon.getDate()+i);
+    dates.add(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'));
+  }
+  return dates;
+}
+
+// Verifica se un giorno della settimana (di=0..5) ha una festività NELLA SETTIMANA CORRENTE
+function festivitaInSettimanaCorrente(di){
+  const weekDates=getCurrentWeekDates();
+  const fest=getFestivita(new Date().getFullYear());
+  // js day: Lun=1..Sab=6
+  const jsDayMap=[1,2,3,4,5,6];
+  const jsDay=jsDayMap[di];
+  for(const ds of weekDates){
+    const d=new Date(ds);
+    if(d.getDay()===jsDay&&fest.has(ds))return true;
+  }
+  return false;
+}
+
+
+function oraLimite(oraSlot){
+  if(!oraSlot) return '';
+  const[h,m]=oraSlot.split(':').map(Number);
+  return String(h-1).padStart(2,'0')+':'+String(m).padStart(2,'0');
+}
+
+// ── Logica settimana di riferimento ──────────────────────
+// Sab 18:00 → dom 23:59 : settimana SUCCESSIVA, nessun limite orario
+// Lun 00:00 → Sab 17:59 : settimana CORRENTE, regola 1 ora prima
+function getContestoSettimana(){
+  const nowD=new Date();
+  const jsDay=nowD.getDay(); // 0=Dom,1=Lun,...6=Sab
+  const h=nowD.getHours();
+  const nowMin2=h*60+nowD.getMinutes();
+  const isSabatoSera=jsDay===6&&h>=18;
+  const isDomenica=jsDay===0;
+  const mostraSuccessiva=isSabatoSera||isDomenica;
+
+  // Calcola il lunedì della settimana di riferimento
+  let lunRif=new Date(nowD);
+  lunRif.setHours(0,0,0,0);
+  if(isSabatoSera){ lunRif.setDate(nowD.getDate()+2); }      // sab → +2 = lun prossimo
+  else if(isDomenica){ lunRif.setDate(nowD.getDate()+1); }   // dom → +1 = lun prossimo
+  else { lunRif.setDate(nowD.getDate()-(jsDay-1)); }         // lun della settimana corrente
+
+  // Data esatta per ogni indice di giorno (di=0=Lun,...5=Sab) nella settimana di rif.
+  function dataGiorno(di){ const d=new Date(lunRif); d.setDate(lunRif.getDate()+di); return d; }
+
+  // Festività per un giorno della settimana di riferimento
+  function isFestivo(di){
+    const d=dataGiorno(di);
+    const fest=getFestivita(d.getFullYear());
+    const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    return fest.has(k);
+  }
+
+  // Indice DAYS del giorno corrente (solo per settimana corrente)
+  const nowDayIdx=(!mostraSuccessiva&&jsDay>=1&&jsDay<=6)?jsDay-1:-1;
+
+  // Uno slot è prenotabile?
+  function slotPrenotabile(di, slot){
+    if(mostraSuccessiva) return true; // sab sera o domenica: nessun limite orario
+    // Settimana corrente
+    if(di<nowDayIdx) return false;           // giorno già passato
+    const slotMin=parseInt(slot.split(':')[0])*60+parseInt(slot.split(':')[1]);
+    if(di===nowDayIdx) return nowMin2<=(slotMin-60); // stesso giorno: almeno 1h prima
+    return true;
+  }
+
+  return { mostraSuccessiva, lunRif, dataGiorno, isFestivo, slotPrenotabile, nowDayIdx };
+}
+
+function onChangeLezioneTendina(val){
+  if(val===''){selMySlot=null;selNewSlot=null;}
+  else{
+    const a=db.abbonati.find(x=>x.id===currentUser.id);
+    const ctx=getContestoSettimana();
+    const lezioniSpostabili=a.lezioni.map((l,i)=>({...l,idx:i})).filter(l=>{
+      const di=DAYS.indexOf(l.giorno);
+      if(di<0||ctx.isFestivo(di)) return false;
+      return ctx.slotPrenotabile(di,l.ora);
+    });
+    const l=lezioniSpostabili[parseInt(val)];
+    if(l){selMySlot={giorno:l.giorno,ora:l.ora,idx:l.idx};selNewSlot=null;}
+  }
+  const a=db.abbonati.find(x=>x.id===currentUser.id);
+  renderCambioPanel(a);
+}
+
+function renderCambioPanel(a){
+  const ctx=getContestoSettimana();
+  const {mostraSuccessiva,lunRif,dataGiorno,isFestivo,slotPrenotabile,nowDayIdx}=ctx;
+
+  // Mese della settimana di riferimento (usa il lunedì come ancora)
+  const meseAnno=lunRif.getFullYear();
+  const meseMese=lunRif.getMonth();
+  const meseKey=meseAnno+'-'+String(meseMese+1).padStart(2,'0');
+  const bk=getBookings(meseAnno,meseMese);
+
+  // Festività per ogni giorno della settimana di riferimento
+  const festiviRif=DAYS.map((_,di)=>isFestivo(di));
+
+  // Label settimana per titolo
+  const sabRif=new Date(lunRif); sabRif.setDate(lunRif.getDate()+5);
+  const fmt=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'long'});
+  const weekLabel=`${fmt(lunRif)} – ${fmt(sabRif)}`;
+  const titoloSett=mostraSuccessiva?`settimana prossima (${weekLabel})`:`settimana corrente (${weekLabel})`;
+
+  // Lezioni spostabili (quelle che non sono festive e sono ancora prenotabili)
+  const lezioniSpostabili=a.lezioni.map((l,i)=>({...l,idx:i})).filter(l=>{
+    const di=DAYS.indexOf(l.giorno);
+    if(di<0||festiviRif[di]) return false;
+    return slotPrenotabile(di,l.ora);
+  });
+
+  // Lezioni bloccate (per il banner informativo)
+  const lezioniBlocate=a.lezioni.map((l,i)=>({...l,idx:i})).filter(l=>{
+    const di=DAYS.indexOf(l.giorno);
+    if(di<0) return false;
+    if(festiviRif[di]) return true;
+    return !slotPrenotabile(di,l.ora);
+  });
+
+  let html=`<div class="sec-title" style="margin-top:.5rem">Richiedi cambio provvisorio — ${titoloSett}</div><div class="card">`;
+
+  // Banner lezioni non recuperabili (solo se ce ne sono ALCUNE, non tutte)
+  if(lezioniBlocate.length>0&&lezioniSpostabili.length>0){
+    const blocHtml=lezioniBlocate.map(l=>{
+      const di=DAYS.indexOf(l.giorno);
+      const motivo=festiviRif[di]
+        ?`🔴 festività il ${dataGiorno(di).toLocaleDateString('it-IT',{day:'numeric',month:'long'})}`
+        :`⏰ orario scaduto (andava richiesto entro le ${oraLimite(l.ora)})`;
+      return `<span style="font-size:12px"><strong>${l.giorno} ${l.ora}</strong> — ${motivo}</span>`;
+    }).join('<br>');
+    html+=`<div style="background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:9px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:var(--amber-txt)">
+      ℹ️ Le seguenti lezioni non sono recuperabili questa settimana:<br><div style="margin-top:5px;line-height:2">${blocHtml}</div>
+    </div>`;
+  }
+
+  // Se TUTTE le lezioni sono bloccate → banner grande e stop
+  if(lezioniSpostabili.length===0){
+    const motiviHtml=a.lezioni.map(l=>{
+      const di=DAYS.indexOf(l.giorno);
+      if(di<0) return '';
+      let motivo='';
+      if(festiviRif[di]){
+        motivo=`🔴 Festività il ${dataGiorno(di).toLocaleDateString('it-IT',{day:'numeric',month:'long'})}`;
+      } else if(!slotPrenotabile(di,l.ora)){
+        if(di<nowDayIdx) motivo='⏰ Giorno già passato questa settimana';
+        else motivo=`⏰ Orario scaduto — andava richiesto entro le ${oraLimite(l.ora)}`;
+      }
+      if(!motivo) return '';
+      return `<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--marble-mid)">
+        <span style="font-size:13px;font-weight:500;font-family:var(--font-serif)">${l.giorno} · ${l.ora}</span>
+        <span style="font-size:12px;color:var(--txt-muted)">${motivo}</span>
+      </div>`;
+    }).filter(Boolean).join('');
+    html+=`<div style="background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:10px;padding:14px 16px">
+      <div style="font-size:13px;font-weight:500;color:var(--amber-txt);margin-bottom:10px">⚠️ Nessuna lezione recuperabile per ${titoloSett}</div>
+      ${motiviHtml||'<div class="meta">Tutte le lezioni sono bloccate per questa settimana.</div>'}
+    </div></div>`;
+    document.getElementById('cambio-panel').innerHTML=html;
+    return;
+  }
+
+  // ── PASSO 1: tendina ──
+  const step1Done=!!selMySlot;
+  const step2Done=!!selNewSlot;
+  const selIdx=step1Done?lezioniSpostabili.findIndex(l=>l.idx===selMySlot.idx):-1;
+
+  html+=`<div style="margin-bottom:14px">
+    <label>Quale lezione vuoi spostare?</label>
+    <select id="orig-lz" style="max-width:320px" onchange="onChangeLezioneTendina(this.value)">
+      <option value="">— Seleziona —</option>`;
+  lezioniSpostabili.forEach((l,i)=>{
+    html+=`<option value="${i}" ${i===selIdx?'selected':''}>${l.giorno} · ${l.ora}</option>`;
+  });
+  html+=`</select>`;
+  if(step1Done){
+    const lim=!mostraSuccessiva?` — richiesta entro le ${oraLimite(selMySlot.ora)}`:'';
+    html+=`<div style="margin-top:5px;font-size:12px;color:var(--green-txt)">✓ Lezione selezionata: <strong>${selMySlot.giorno} ${selMySlot.ora}</strong>${lim}</div>`;
+  }
+  html+=`</div>`;
+
+  // ── PASSO 2: griglia slot ──
+  html+=`<div class="meta" style="margin-bottom:10px">Scegli il nuovo slot disponibile:</div>`;
+
+  DAYS.forEach((d,di)=>{
+    // Settimana corrente: nascondi i giorni già passati
+    if(!mostraSuccessiva&&di<nowDayIdx) return;
+
+    const festivo=festiviRif[di];
+    const dataRif=dataGiorno(di);
+    const dataLabel=dataRif.toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+
+    html+=`<div class="day-row"><div class="day-label" style="display:flex;align-items:center;gap:7px">${d} <span style="font-size:11px;color:var(--txt-muted);font-weight:400">${dataLabel}</span>`;
+    if(festivo){
+      html+=`<span style="display:inline-flex;align-items:center;gap:4px;background:var(--red-bg);border:1px solid var(--red-bd);border-radius:20px;padding:1px 8px;font-size:10px;color:var(--red-txt);font-weight:500">
+        <span style="width:7px;height:7px;border-radius:50%;background:var(--red-txt);display:inline-block"></span>Festività
+      </span>`;
+    }
+    html+=`</div><div class="slots-wrap">`;
+
+    getSlots(di).forEach(slot=>{
+      const prenotabile=slotPrenotabile(di,slot);
+      const k=slotKey(d,slot);
+      const slotData=bk[k]||{sup:{regular:[],recovery:[]},inf:{regular:[],recovery:[]}};
+      const tot=totOcc(slotData);
+      const max=maxTot(di,slot);
+      // "Tuo" = slot del recupero attivo (se c'è), altrimenti slot fisso originale
+      //  ma solo se il recupero non è ancora scaduto
+      const provKey2=a.id+':'+meseKey;
+      const prov2=db.provvisori[provKey2];
+      let isMine=false;
+      if(prov2){
+        isMine=(prov2.giorno===d&&prov2.ora===slot);
+      } else {
+        isMine=a.lezioni.some(l=>l.giorno===d&&l.ora===slot);
+      }
+      // Gli altri slot fissi dell'abbonato (quelli che NON si sta spostando) non sono selezionabili
+      const isAltroSlotFisso=a.lezioni.some(l=>{
+        if(selMySlot&&l.giorno===selMySlot.giorno&&l.ora===selMySlot.ora)return false; // è proprio quello che si sposta
+        return l.giorno===d&&l.ora===slot;
+      });
+      const isFull=tot>=max&&!isMine;
+      const isNewSel=selNewSlot&&selNewSlot.g===d&&selNewSlot.o===slot;
+
+      let cls='slot',lbl='',click='';
+      if(festivo||!prenotabile){ cls+=' full'; lbl=!prenotabile?'Chiuso':'—'; }
+      else if(isMine){ cls+=' mine'; lbl='Tuo'; }
+      else if(isAltroSlotFisso){ cls+=' mine'; lbl='Fisso'; }
+      else if(isFull){ cls+=' full'; lbl='Pieno'; }
+      else {
+        if(isNewSel){ cls+=' selected'; lbl='✓ Nuovo'; }
+        else{ cls+=' available'; const lib=max-tot; lbl=lib===1?'1 posto lib.':lib+' posti lib.'; }
+        click=`onclick="selectSlot('${d}','${slot}')"`;
+      }
+      html+=`<div class="${cls}" ${click}>${slot}<div style="font-size:9px">${lbl}</div></div>`;
+    });
+    html+=`</div></div>`;
+  });
+
+  html+=`<div class="divider"></div>`;
+  if(step1Done&&step2Done){
+    html+=`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="flex:1;font-size:13px;color:var(--txt)">
+        <strong>${selMySlot.giorno} ${selMySlot.ora}</strong>
+        <span style="margin:0 6px;color:var(--txt-muted)">→</span>
+        <strong>${selNewSlot.g} ${selNewSlot.o}</strong>
+      </div>
+      <button class="btn btn-primary" onclick="inviaRichiesta('${a.id}','${meseKey}')">Applica cambio</button>
+      <button class="btn btn-sm btn-ghost" onclick="resetCambio()">Annulla</button>
+    </div>`;
+  } else {
+    html+=`<div class="meta" style="font-size:12px">
+      ${!step1Done?'Seleziona prima la tua lezione dalla tendina, poi tocca uno slot verde.':'Ora tocca uno slot verde per scegliere il nuovo orario.'}
+    </div>`;
+  }
+  html+=`</div>`;
+  document.getElementById('cambio-panel').innerHTML=html;
+}
+
+function selectSlot(g,o){
+  if(!selMySlot){
+    showUserAlert('⚠️ Si prega di selezionare prima il giorno che si intende modificare dalla tendina in alto.','amber');
+    return;
+  }
+  // Toggle: stessa selezione → deseleziona
+  if(selNewSlot&&selNewSlot.g===g&&selNewSlot.o===o){
+    selNewSlot=null;
+  } else {
+    selNewSlot={g,o};
+  }
+  const a=db.abbonati.find(x=>x.id===currentUser.id);
+  renderCambioPanel(a);
+}
+function resetCambio(){selMySlot=null;selNewSlot=null;const a=db.abbonati.find(x=>x.id===currentUser.id);renderCambioPanel(a);}
+
+function showUserAlert(msg,type){
+  const el=document.getElementById('user-alert-inline');
+  if(!el)return;
+  el.className='alert alert-'+type;
+  el.innerHTML=msg;
+  el.style.display='block';
+  clearTimeout(showUserAlert._t);
+  showUserAlert._t=setTimeout(()=>{el.style.display='none';},4000);
+}
+
+function inviaRichiesta(userId,mese){
+  if(!selMySlot){showUserAlert('⚠️ Si prega di selezionare prima il giorno che si intende modificare.','amber');return;}
+  if(!selNewSlot){showUserAlert('⚠️ Si prega di selezionare uno slot disponibile.','amber');return;}
+  const a=db.abbonati.find(x=>x.id===userId);
+  const lz=a.lezioni[selMySlot.idx];
+  if(!lz)return;
+
+  // Registra nel log richieste con timestamp e dettagli completi
+  const now2=new Date();
+  const tsLabel=now2.toLocaleDateString('it-IT',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})+
+    ' '+now2.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  const richiestaDoc={
+    userId,mese,
+    origGiorno:lz.giorno,origOra:lz.ora,
+    aGiorno:selNewSlot.g,aOra:selNewSlot.o,
+    stato:'applicata',
+    timestamp:tsLabel,
+    timestampMs:now2.getTime()
+  };
+  db.richieste.push(richiestaDoc);
+  if(window._fs)window._fs.addRichiesta(richiestaDoc);
+
+  // Applica direttamente il recupero al calendario (senza attesa admin)
+  const provKey=userId+':'+mese;
+  const origLz=lz;
+  const [rY,rM]=mese.split('-').map(Number);
+  const datesRec=dateDelGiornoNelMese(DAYS.indexOf(selNewSlot.g),rY,rM-1);
+  // Prendi la prima occorrenza FUTURA del giorno (non già passata)
+  const oggi=new Date(); oggi.setHours(0,0,0,0);
+  const dateFuture=datesRec.filter(d=>{ const dc=new Date(d); dc.setHours(0,0,0,0); return dc>=oggi; });
+  const dataRecDate=dateFuture.length>0?dateFuture[0]:datesRec.length>0?datesRec[datesRec.length-1]:null;
+  const dataRecupero=dataRecDate
+    ? dataRecDate.getFullYear()+'-'+String(dataRecDate.getMonth()+1).padStart(2,'0')+'-'+String(dataRecDate.getDate()).padStart(2,'0')
+    : null;
+  const provDoc={origKey:lz.giorno+'|'+lz.ora,giorno:selNewSlot.g,ora:selNewSlot.o,sala:origLz.sala||'sup',dataRecupero};
+  db.provvisori[provKey]=provDoc;
+  if(window._fs)window._fs.setProvvisorio(provKey,provDoc);
+
+  selMySlot=null;selNewSlot=null;
+  renderUserPanel();
+  renderCalAdmin();
+  // Mostra conferma immediata
+  const raDiv=document.getElementById('user-richiesta-attiva');
+  if(raDiv){
+    const prov2=db.provvisori[provKey];
+    raDiv.innerHTML=`<div class="alert alert-green">✅ Cambio effettuato: <strong>${prov2?.giorno} ${prov2?.ora}</strong> (solo questa settimana).</div>`;
+  }
+}
+
+// ═══════════════════ PROVE ═══════════════════
+let selProvaSlot=null; // {g, o, dataStr}
+
+function renderProvePanel(){
+  // NON azzera selProvaSlot qui
+  document.getElementById('prova-msg').textContent='';
+
+  const nowD=new Date();
+  const nowJsDay=nowD.getDay(); // 0=Dom,1=Lun,...,6=Sab
+  const nowMin2=nowD.getHours()*60+nowD.getMinutes();
+  function oraToMin(s){ const[h,m]=s.split(':').map(Number);return h*60+m; }
+
+  // ── Costruisce la lista di 7 date (Lun-Sab, no domenica) da mostrare all'admin ──
+  // Regola: sempre 7 giorni visibili. Si parte dal giorno corrente (se lavorativo e ha
+  // almeno uno slot non ancora chiuso), poi si va avanti fino a completare 7.
+  // Domenica → si parte direttamente da lunedì prossimo.
+  function buildAdminDays(){
+    const today=new Date(nowD);
+    today.setHours(0,0,0,0);
+    if(nowJsDay===0) today.setDate(today.getDate()+1); // domenica → lunedì
+
+    const days=[];
+    const cursor=new Date(today);
+    let safetyCounter=0;
+    while(days.length<7&&safetyCounter<60){
+      safetyCounter++;
+      const jsD=cursor.getDay();
+      if(jsD!==0){ // salta domenica
+        const di=jsD-1; // 0=Lun..5=Sab
+        const dataStr=cursor.getFullYear()+'-'+String(cursor.getMonth()+1).padStart(2,'0')+'-'+String(cursor.getDate()).padStart(2,'0');
+        const fest=getFestivita(cursor.getFullYear());
+        const isFestivo=fest.has(dataStr);
+        const isToday=cursor.toDateString()===nowD.toDateString();
+
+        // Verifica che ci siano slot ancora prenotabili (5 min prima)
+        const hasOpen=!isToday||getSlots(di).some(s=>nowMin2<=(oraToMin(s)-5));
+        if(hasOpen){
+          days.push({date:new Date(cursor),di,dataStr,isFestivo,isToday});
+        }
+      }
+      cursor.setDate(cursor.getDate()+1);
+    }
+    return days;
+  }
+
+  const adminDays=buildAdminDays();
+  const wrap=document.getElementById('prove-slots-wrap');
+
+  const fmtD=d=>d.toLocaleDateString('it-IT',{day:'numeric',month:'long'});
+  const periodoLabel=adminDays.length>0
+    ?`${fmtD(adminDays[0].date)} – ${fmtD(adminDays[adminDays.length-1].date)}`:'—';
+
+  let html=`<div class="sec-title" style="margin-top:.5rem">Scegli uno slot — prossimi 7 giorni (${periodoLabel})</div><div class="card">`;
+  html+=`<div class="meta" style="margin-bottom:12px">Giorni passati e slot già conclusi non sono mostrati. Puoi inserire una prova fino a 5 minuti prima dell'inizio lezione.</div>`;
+
+  if(adminDays.length===0){
+    html+=`<div class="alert alert-amber">Nessun giorno disponibile al momento.</div>`;
+  }
+
+  // Trova l'indice in adminDays del primo giorno della settimana successiva
+  // (per mostrare il separatore visivo)
+  let primaSettImana=adminDays.length>0?adminDays[0].date:null;
+  // Il sabato della prima settimana visualizzata
+  let sabPrimaSettimana=primaSettImana?new Date(primaSettImana):null;
+  if(sabPrimaSettimana){
+    // Trova il sabato della settimana di primaSettimana
+    const ds=sabPrimaSettimana.getDay();
+    const diffToSab=ds===6?0:6-ds;
+    sabPrimaSettimana.setDate(sabPrimaSettimana.getDate()+diffToSab);
+  }
+
+  adminDays.forEach(({date,di,dataStr,isFestivo,isToday},idx)=>{
+    const d=DAYS[di];
+    const dataLabel=date.toLocaleDateString('it-IT',{day:'numeric',month:'short'});
+    const bk=getBookings(date.getFullYear(),date.getMonth());
+
+    // Badge settimana successiva: primo giorno che cade dopo il sabato della prima settimana
+    const isNextWeek=sabPrimaSettimana&&date>sabPrimaSettimana;
+    const firstOfNextWeek=isNextWeek&&(idx===0||!adminDays[idx-1]||adminDays[idx-1].date<=sabPrimaSettimana);
+
+    if(firstOfNextWeek){
+      html+=`<div style="margin:10px 0 8px;display:flex;align-items:center;gap:8px">
+        <div style="flex:1;height:1px;background:var(--marble-vein)"></div>
+        <span style="font-size:10px;background:var(--blue-bg);border:1px solid var(--blue-bd);color:var(--blue-txt);border-radius:20px;padding:2px 10px;font-weight:500;white-space:nowrap">Settimana successiva</span>
+        <div style="flex:1;height:1px;background:var(--marble-vein)"></div>
+      </div>`;
+    }
+
+    html+=`<div class="day-row"><div class="day-label" style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">${d} <span style="font-size:11px;color:var(--txt-muted);font-family:var(--font-sans);font-weight:400">${dataLabel}</span>`;
+    if(isToday) html+=`<span style="font-size:10px;background:var(--amber-bg);border:1px solid var(--amber-bd);color:var(--amber-txt);border-radius:20px;padding:1px 8px">Oggi</span>`;
+    if(isFestivo){
+      html+=`<span style="display:inline-flex;align-items:center;gap:4px;background:var(--red-bg);border:1px solid var(--red-bd);border-radius:20px;padding:1px 8px;font-size:10px;color:var(--red-txt);font-family:var(--font-sans);font-weight:500">
+        <span style="width:7px;height:7px;border-radius:50%;background:var(--red-txt);display:inline-block;flex-shrink:0"></span>Festività
+      </span>`;
+    }
+    html+=`</div><div class="slots-wrap">`;
+
+    getSlots(di).forEach(slot=>{
+      const prenotabile=!isToday||(nowMin2<=(oraToMin(slot)-5));
+      const k=slotKey(d,slot);
+      const slotData=bk[k]||{sup:{regular:[],recovery:[]},inf:{regular:[],recovery:[]}};
+      const proveInSlot=db.prove.filter(p=>p.giorno===d&&p.ora===slot&&p.dataStr===dataStr);
+      const tot=totOcc(slotData)+proveInSlot.length;
+      const max=maxTot(di,slot);
+      const isFull=tot>=max;
+      const isSelezionato=selProvaSlot&&selProvaSlot.g===d&&selProvaSlot.o===slot&&selProvaSlot.dataStr===dataStr;
+
+      let cls='slot',lbl='',click='';
+      if(isFestivo||!prenotabile){
+        cls+=' full'; lbl=!prenotabile?'Chiuso':'—';
+      } else if(isFull){
+        cls+=' full'; lbl='Pieno';
+      } else {
+        if(isSelezionato){ cls+=' selected'; lbl='✓ Scelto'; }
+        else{ cls+=' available'; const lib=max-tot; lbl=lib===1?'1 posto lib.':lib+' posti lib.'; }
+        click=`onclick="selProvaSlot2('${d}','${slot}','${dataStr}')"`;
+      }
+      html+=`<div class="${cls}" ${click}>${slot}<div style="font-size:9px">${lbl}</div></div>`;
+    });
+    html+=`</div></div>`;
+  });
+
+  html+=`<div class="divider"></div>`;
+  if(selProvaSlot){
+    html+=`<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="flex:1;font-size:13px;color:var(--txt)">
+        Slot selezionato: <strong>${selProvaSlot.g} ${selProvaSlot.o}</strong>
+        <span class="meta" style="font-size:11px;margin-left:6px">${selProvaSlot.dataStr}</span>
+      </div>
+      <button class="btn btn-primary" onclick="confermaProva()">✓ Conferma prova</button>
+      <button class="btn btn-sm btn-ghost" onclick="selProvaSlot=null;renderProvePanel()">Annulla</button>
+    </div>`;
+  } else {
+    html+=`<div class="meta" style="font-size:12px">Tocca uno slot verde per selezionare l'orario della prova.</div>`;
+  }
+  html+=`</div>`;
+  wrap.innerHTML=html;
+  renderListaProve();
+}
+
+function selProvaSlot2(g,o,dataStr){
+  // Toggle
+  if(selProvaSlot&&selProvaSlot.g===g&&selProvaSlot.o===o){
+    selProvaSlot=null;
+  } else {
+    selProvaSlot={g,o,dataStr};
+  }
+  renderProvePanel();
+}
+
+function confermaProva(){
+  const nome=(document.getElementById('prova-nome')?.value||'').trim();
+  const cogn=(document.getElementById('prova-cogn')?.value||'').trim();
+  const tel=(document.getElementById('prova-tel')?.value||'').trim();
+  const msg=document.getElementById('prova-msg');
+  if(!nome||!cogn){msg.style.color='#8B2020';msg.textContent='Inserisci nome e cognome del cliente.';return;}
+  const telPulito=tel.replace(/^\+39\s*/,'').trim();
+  if(!telPulito||tel==='+39'||tel==='+39 '){msg.style.color='#8B2020';msg.textContent='Il numero di telefono è obbligatorio.';return;}
+  if(!selProvaSlot){msg.style.color='#8B2020';msg.textContent='Seleziona uno slot dalla griglia.';return;}
+
+  const now2=new Date();
+  const tsLabel=now2.toLocaleDateString('it-IT',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})+' '+now2.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+
+  const provaDoc={
+    nome,cognome:cogn,tel,
+    giorno:selProvaSlot.g,
+    ora:selProvaSlot.o,
+    dataStr:selProvaSlot.dataStr,
+    timestamp:tsLabel
+  };
+  if(window._fs){
+    window._fs.addProva(provaDoc).then(id=>{
+      // _id già settato dentro addProva
+    });
+  } else {
+    db.prove.push(provaDoc);
+  }
+
+  msg.style.color='#2D5A0E';
+  msg.textContent=`✅ Prova registrata per ${nome} ${cogn} — ${selProvaSlot.g} ${selProvaSlot.o}`;
+  ['prova-nome','prova-cogn'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+  const _telEl=document.getElementById('prova-tel');if(_telEl)_telEl.value='+39 ';
+  selProvaSlot=null;
+  renderProvePanel();
+}
+
+function renderListaProve(){
+  const c=document.getElementById('lista-prove');
+  if(!db.prove.length){c.innerHTML='<div class="meta" style="color:var(--txt-muted)">Nessuna prova prenotata.</div>';return;}
+  c.innerHTML=[...db.prove].reverse().map((p,revIdx)=>{
+    const realIdx=db.prove.length-1-revIdx;
+    return `<div class="card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="avatar" style="margin-top:2px">${p.nome[0]}${p.cognome[0]}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+            <span style="font-size:14px;font-weight:500;color:var(--txt)">${p.nome} ${p.cognome}</span>
+            <span class="badge badge-blue">Prova</span>
+          </div>
+          ${p.tel?`<div class="meta" style="margin-bottom:6px">📞 ${p.tel}</div>`:''}
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--txt-muted);font-weight:500;margin-bottom:2px">Lezione</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap">
+            <span style="font-size:13px;font-weight:500;font-family:var(--font-serif)">${p.giorno} · ${p.ora}–${nextHour(p.ora)}</span>
+            ${p.dataStr?`<span class="meta" style="font-size:11px">${p.dataStr}</span>`:''}
+          </div>
+          ${p.timestamp?`<div class="meta" style="margin-top:4px;font-size:11px">🕐 ${p.timestamp}</div>`:''}
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:12px;justify-content:flex-end">
+        <button class="btn btn-sm btn-danger" onclick="rimuoviProva(${realIdx})">Rimuovi</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function rimuoviProva(idx){
+  const p=db.prove[idx];
+  if(p&&p._id&&window._fs)window._fs.deleteProva(p._id);
+  db.prove.splice(idx,1);
+  renderListaProve();
+}
+
+function rinnovaProvvisorio(id){
+  const a=db.abbonati.find(x=>x.id===id);
+  if(!a)return;
+  const meseCorrStr=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const meseSuccStr=addMesi(meseCorrStr,1);
+  const titleEl=document.querySelector('#confirm-modal .modal-title');
+  const okBtn=document.getElementById('confirm-ok-btn');
+  const msgEl=document.getElementById('confirm-msg');
+  if(titleEl)titleEl.textContent='Rinnovo provvisorio';
+  msgEl.innerHTML=`
+    <div style="margin-bottom:12px;font-size:13px;color:var(--txt-mid);line-height:1.6">
+      Rinnovo provvisorio per <strong>${a.nome} ${a.cognome}</strong>.<br>
+      L'abbonato verrà aggiunto al calendario ma senza essere segnato come pagante.
+    </div>
+    <div style="margin-bottom:10px">
+      <div style="font-size:11px;color:var(--txt-muted);text-transform:uppercase;letter-spacing:.5px;font-weight:500;margin-bottom:6px">Tipologia</div>
+      <div style="display:flex;gap:8px">
+        <label style="flex:1;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1.5px solid var(--beige-border);border-radius:10px;cursor:pointer;background:var(--marble-mid)">
+          <input type="radio" name="rprov-tipo" value="mensile" ${a.tipologia!=='trimestrale'?'checked':''} style="width:auto;margin:0"/>
+          <div><div style="font-size:13px;font-weight:500">Mensile</div><div style="font-size:10px;color:var(--txt-muted)">1 mese</div></div>
+        </label>
+        <label style="flex:1;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1.5px solid var(--beige-border);border-radius:10px;cursor:pointer;background:var(--marble-mid)">
+          <input type="radio" name="rprov-tipo" value="trimestrale" ${a.tipologia==='trimestrale'?'checked':''} style="width:auto;margin:0"/>
+          <div><div style="font-size:13px;font-weight:500">Trimestrale</div><div style="font-size:10px;color:var(--txt-muted)">3 mesi</div></div>
+        </label>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;color:var(--txt-muted);text-transform:uppercase;letter-spacing:.5px;font-weight:500;margin-bottom:6px">Decorrenza</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <label style="display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid var(--beige-border);border-radius:10px;cursor:pointer;background:var(--marble-mid)">
+          <input type="radio" name="rprov-dec" value="corrente" checked style="width:auto;margin:0"/>
+          <div><div style="font-size:13px;font-weight:500">Mese corrente</div><div style="font-size:11px;color:var(--txt-muted)">${meseLabel(meseCorrStr)}</div></div>
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid var(--beige-border);border-radius:10px;cursor:pointer;background:var(--marble-mid)">
+          <input type="radio" name="rprov-dec" value="successivo" style="width:auto;margin:0"/>
+          <div><div style="font-size:13px;font-weight:500">Mese successivo</div><div style="font-size:11px;color:var(--txt-muted)">${meseLabel(meseSuccStr)}</div></div>
+        </label>
+      </div>
+    </div>`;
+  okBtn.style.display='';
+  okBtn.textContent='Conferma rinnovo provvisorio';
+  okBtn.style.background='var(--accent)';
+  okBtn.style.borderColor='var(--accent)';
+  okBtn.style.color='#F7F4EF';
+  okBtn.onclick=function(){
+    const nuovaTipo=document.querySelector('input[name="rprov-tipo"]:checked')?.value||a.tipologia||'mensile';
+    const dec=document.querySelector('input[name="rprov-dec"]:checked')?.value||'corrente';
+    const meseInizio=dec==='successivo'?meseSuccStr:meseCorrStr;
+    confermaRinnovoProvvisorio(id,meseInizio,nuovaTipo);
+  };
+  document.getElementById('confirm-modal').classList.add('open');
+}
+
+function confermaRinnovoProvvisorio(id,meseInizio,nuovaTipo){
+  const a=db.abbonati.find(x=>x.id===id);
+  if(!a)return;
+  const nMesi=nuovaTipo==='trimestrale'?3:1;
+  const meseFine=addMesi(meseInizio,nMesi-1);
+  const [mesIY,mesIM]=meseInizio.split('-').map(Number);
+  // Verifica posti disponibili
+  const conflitti=[];
+  for(let mn=0;mn<nMesi;mn++){
+    const checkDate=new Date(mesIY,mesIM-1+mn,1);
+    const checkYear=checkDate.getFullYear();
+    const checkMonth=checkDate.getMonth();
+    const meseStr=checkYear+'-'+String(checkMonth+1).padStart(2,'0');
+    a.lezioni.forEach(l=>{
+      const lib=postiLiberiSalaPerMese(l.giorno,l.ora,l.sala,checkYear,checkMonth,a.id);
+      if(lib<=0)conflitti.push(l.giorno+' '+l.ora+' — '+meseLabel(meseStr));
+    });
+  }
+  if(conflitti.length){
+    const msgEl=document.getElementById('confirm-msg');
+    const okBtn=document.getElementById('confirm-ok-btn');
+    msgEl.innerHTML='<div style="color:var(--red-txt);font-size:13px;margin-bottom:8px">⚠️ Impossibile rinnovare: posti esauriti in:</div>'
+      +'<div style="font-size:12px;color:var(--red-txt)">'+conflitti.map(c=>'• '+c).join('<br>')+'</div>';
+    okBtn.style.display='none';
+    return;
+  }
+  // Aggiorna mese/meseFine senza segnare come pagato
+  a.mese=meseInizio;
+  a.meseFine=meseFine;
+  a.tipologia=nuovaTipo;
+  // Rimuove eventuale flag "Ha pagato" se era stato impostato
+  delete db.provvisoriPagamento[id];
+  if(window._fs){window._fs.saveAbbonato(a);window._fs.setPagamento(id,false);}
+  closeConfirmModal();
+  renderAbbonati();renderAbbonatiFiltrati();renderCalAdmin();
+}
+
+function apriAbbonatoDACalendario(id){
+  const a=db.abbonati.find(x=>x.id===id);
+  if(!a)return;
+  // Chiudi la modale slot
+  document.getElementById('slot-modal').classList.remove('open');
+  // Attiva il tab Abbonati
+  const tabs=document.querySelectorAll('#admin-tabs .tab');
+  tabs.forEach(t=>t.classList.remove('active'));
+  ['a-abbonamenti','a-prove','a-abbonati','a-richieste','a-calendario'].forEach(sid=>
+    document.getElementById(sid).classList.toggle('active',sid==='a-abbonati')
+  );
+  tabs[2].classList.add('active'); // terzo tab = Abbonati
+  // Pre-compila la ricerca con nome e cognome
+  const sn=document.getElementById('search-nome');
+  const sc=document.getElementById('search-cogn');
+  if(sn)sn.value=a.nome;
+  if(sc)sc.value=a.cognome;
+  renderAbbonatiFiltrati();
+  // Scroll in cima
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ═══════════════════ PANORAMICA CENTRO ═══════════════════
+function renderPanoramica(){
+  const c=document.getElementById('panoramica-content');
+  if(!c)return;
+
+  const now2=new Date();
+  const corrY=now2.getFullYear();
+  const corrM=now2.getMonth();
+  const corrKey=corrY+'-'+String(corrM+1).padStart(2,'0');
+  const prevDate=new Date(corrY,corrM-1,1);
+  const prevKey=prevDate.getFullYear()+'-'+String(prevDate.getMonth()+1).padStart(2,'0');
+
+  function meseNome(key){
+    const [y,m]=key.split('-').map(Number);
+    return new Date(y,m-1,1).toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+  }
+
+  function abbonatiAttivi(meseKey){
+    return db.abbonati.filter(a=>{
+      const ini=a.mese||meseKey;
+      const fin=a.meseFine||ini;
+      return meseKey>=ini&&meseKey<=fin;
+    });
+  }
+
+  function rinnoviPagati(meseKey){
+    return abbonatiAttivi(meseKey).filter(a=>db.provvisoriPagamento[a.id]);
+  }
+  function rinnoviProvvisori(meseKey){
+    return abbonatiAttivi(meseKey).filter(a=>!db.provvisoriPagamento[a.id]);
+  }
+
+  function proveDelMese(meseKey){
+    const [y,m]=meseKey.split('-').map(Number);
+    return db.prove.filter(p=>{
+      if(!p.dataStr)return false;
+      const [py,pm]=p.dataStr.split('-').map(Number);
+      return py===y&&pm===m;
+    });
+  }
+
+  function provaConvertita(p){
+    return db.abbonati.some(a=>{
+      const nomeMatch=a.nome.toLowerCase()===p.nome.toLowerCase()&&a.cognome.toLowerCase()===p.cognome.toLowerCase();
+      const telMatch=p.tel&&a.tel&&a.tel.replace(/\D/g,'').slice(-9)===p.tel.replace(/\D/g,'').slice(-9);
+      return nomeMatch||telMatch;
+    });
+  }
+
+  function calcolaPostiMese(meseKey){
+    const [ky,km]=meseKey.split('-').map(Number);
+    const bk=getBookings(ky,km-1);
+    let totaleDisponibile=0, bloccati=0;
+    DAYS.forEach((d,di)=>{
+      getSlots(di).forEach(slot=>{
+        const maxT=maxTot(di,slot);
+        if(maxT===0)return;
+        totaleDisponibile+=maxT;
+        const k=slotKey(d,slot);
+        const sd=bk[k]||{sup:{regular:[],recovery:[]},inf:{regular:[],recovery:[]}};
+        bloccati+=sd.sup.regular.length+sd.inf.regular.length;
+      });
+    });
+    const liberi=totaleDisponibile-bloccati;
+    const percBloc=totaleDisponibile>0?Math.round((bloccati/totaleDisponibile)*100):0;
+    return {totaleDisponibile,bloccati,liberi,percBloc};
+  }
+
+  const attiviCorr=abbonatiAttivi(corrKey);
+  const attiviPrev=abbonatiAttivi(prevKey);
+  const pagatiCorr=rinnoviPagati(corrKey);
+  const provvisoriCorr=rinnoviProvvisori(corrKey);
+  const proveCorr=proveDelMese(corrKey);
+  const proveConvCorr=proveCorr.filter(p=>provaConvertita(p));
+  const posti=calcolaPostiMese(corrKey);
+
+  const percPagati=attiviCorr.length>0?Math.round((pagatiCorr.length/attiviCorr.length)*100):0;
+  const percProvv=attiviCorr.length>0?Math.round((provvisoriCorr.length/attiviCorr.length)*100):0;
+  const percConvCorr=proveCorr.length>0?Math.round((proveConvCorr.length/proveCorr.length)*100):0;
+
+  // Variazione abbonati rispetto al mese precedente
+  const diffAbb=attiviCorr.length-attiviPrev.length;
+  const percVariaz=attiviPrev.length>0?Math.round((diffAbb/attiviPrev.length)*100):null;
+  const variazLabel=diffAbb>0?`+${diffAbb} abbonati (${percVariaz!==null?'+'+percVariaz+'%':''})`
+    :diffAbb<0?`${diffAbb} abbonati (${percVariaz!==null?percVariaz+'%':''})`
+    :'Nessuna variazione';
+  const variazColor=diffAbb>0?'#2E7D32':diffAbb<0?'#C62828':'var(--txt-muted)';
+
+  function statRow(label,val,sub,color){
+    return `<div style="display:flex;align-items:baseline;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--marble-mid)">
+      <div>
+        <div style="font-size:13px;color:var(--txt)">${label}</div>
+        ${sub?`<div style="font-size:11px;color:var(--txt-muted);margin-top:2px">${sub}</div>`:''}
+      </div>
+      <div style="font-size:17px;font-weight:600;font-family:var(--font-serif);color:${color||'var(--txt)'};min-width:60px;text-align:right">${val}</div>
+    </div>`;
+  }
+
+  function barChart(perc,color){
+    return `<div style="height:4px;background:var(--marble-dark);border-radius:2px;margin-top:4px">
+      <div style="height:100%;width:${Math.min(perc,100)}%;background:${color};border-radius:2px;transition:width .4s"></div>
+    </div>`;
+  }
+
+  let html=``;
+
+  html+=`<div class="sec-title" style="margin-bottom:8px">${meseNome(corrKey)}</div>`;
+  html+=`<div class="card" style="margin-bottom:1rem">`;
+  html+=statRow('Abbonati attivi',attiviCorr.length,
+    `${attiviPrev.length} il mese scorso (${meseNome(prevKey)})`);
+  html+=`<div style="padding:4px 0 10px 0">
+    <div style="font-size:12px;font-weight:500;color:${variazColor}">${variazLabel} rispetto al mese precedente</div>
+  </div>`;
+  html+=statRow('Rinnovi confermati e pagati',`${pagatiCorr.length} (${percPagati}%)`,
+    `${pagatiCorr.length} su ${attiviCorr.length} abbonati`,
+    pagatiCorr.length===attiviCorr.length&&attiviCorr.length>0?'#2E7D32':'var(--txt)');
+  html+=`<div style="padding:2px 0 10px 0">${barChart(percPagati,'#2E7D32')}</div>`;
+  html+=statRow('Rinnovi provvisori (non pagati)',`${provvisoriCorr.length} (${percProvv}%)`,
+    'Ancora in attesa di conferma pagamento',
+    provvisoriCorr.length>0?'#C62828':'var(--txt-muted)');
+  html+=`<div style="padding:2px 0 10px 0">${barChart(percProvv,'#C62828')}</div>`;
+  html+=statRow('Prove effettuate',proveCorr.length,'');
+  html+=statRow('Prove convertite in abbonamento',`${proveConvCorr.length} (${percConvCorr}%)`,
+    proveCorr.length===0?'Nessuna prova questo mese':'Confronto tramite nome/cognome e telefono',
+    proveConvCorr.length>0?'#2E7D32':'var(--txt-muted)');
+  html+=statRow('Posti totali disponibili',posti.totaleDisponibile,
+    'Somma di tutti gli slot del calendario (sala sup + inf)');
+  html+=statRow('Posti bloccati da abbonamenti fissi',`${posti.bloccati} (${posti.percBloc}%)`,
+    'Occupati ogni settimana — non vendibili',
+    posti.percBloc>=80?'#C62828':posti.percBloc>=50?'#7A4A08':'var(--txt)');
+  html+=`<div style="padding:2px 0 10px 0">${barChart(posti.percBloc,'#C62828')}</div>`;
+  html+=statRow('Posti ancora vendibili',`${posti.liberi} (${100-posti.percBloc}%)`,
+    'Disponibili per nuovi abbonati',
+    posti.liberi>0?'#2E7D32':'var(--txt-muted)');
+  html+=`<div style="padding:2px 0 4px 0">${barChart(100-posti.percBloc,'#2E7D32')}</div>`;
+  html+=`</div>`;
+
+  c.innerHTML=html;
+}
+
+
+
+
+function adminTab(btn,section){
+  document.querySelectorAll('#admin-tabs .tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  ['a-abbonamenti','a-prove','a-abbonati','a-richieste','a-calendario','a-panoramica'].forEach(id=>{
+    document.getElementById(id).classList.toggle('active',id===section);
+  });
+  if(section==='a-calendario')renderCalAdmin();
+  if(section==='a-richieste')renderRichieste();
+  if(section==='a-abbonati')renderAbbonatiFiltrati();
+  if(section==='a-prove')renderProvePanel();
+  if(section==='a-panoramica')renderPanoramica();
+}
+
+// ═══════════════════ INIT ═══════════════════
+switchLoginTab('abbonato');
+document.getElementById('admin-code-input').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+document.getElementById('pa3').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+</script>
+</body>
+</html>
